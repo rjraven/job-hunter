@@ -1,0 +1,338 @@
+{
+  "note": "FICTIONAL TEST DATA. Every company, person, link and job below is made up for testing. Links use the reserved example.com domain.",
+  "profile": "eval-profile.md",
+  "today": "2026-12-15",
+  "posts": [
+    {
+      "id": "P01",
+      "why": "clean match",
+      "expected": {
+        "verdict": "APPLY"
+      },
+      "title": "QA Tester (Manual + API)",
+      "company": "Lumen Ridge",
+      "location": "Remote (worldwide)",
+      "pay": "USD 7-9 / hour",
+      "url": "https://jobs.example.com/lumen-ridge/qa-4471",
+      "source": "Workable",
+      "posted": "2026-12-13",
+      "text": "Lumen Ridge builds scheduling software for small clinics. We ship every Friday and our release notes are written for nurses, not engineers.\n\nWe're hiring a QA Tester to join our product team. This is a fully remote, contract role and you can work from anywhere with 4 hours of overlap with UTC+8.\n\nWhat you'll do:\n- Write and run test cases for new features\n- Test our REST API with Postman\n- Log clear bugs in Jira and retest fixes\n\nYou have 1-2 years of experience in software testing, good written English, and you like finding the weird edge cases.\n\nPay: USD 7-9 per hour, paid monthly. Apply through the form below."
+    },
+    {
+      "id": "P02",
+      "why": "clean match, monthly PHP pay",
+      "expected": {
+        "verdict": "APPLY"
+      },
+      "title": "Data Annotator (English)",
+      "company": "Tidewell Analytics",
+      "location": "Remote - Philippines",
+      "pay": "PHP 35,000 per month",
+      "url": "https://careers.example.com/tidewell/data-annotator",
+      "source": "JobStreet",
+      "posted": "2 days ago",
+      "text": "Tidewell Analytics labels retail and logistics data for machine-learning teams.\n\nWe are looking for a detail-oriented Data Annotator to review and label English text data. You will follow written guidelines, flag unclear items, and track your work in Google Sheets.\n\nRequirements:\n- Excellent written English\n- At least 1 year of experience in data entry, QA or annotation work\n- Reliable internet and your own computer\n\nThis is a full-time, work-from-home position for candidates based in the Philippines. Salary: PHP 35,000 per month plus HMO after regularization."
+    },
+    {
+      "id": "P03",
+      "why": "tricky: titled remote but really onsite",
+      "expected": {
+        "verdict": "SKIP",
+        "reason": "onsite"
+      },
+      "title": "QA Analyst - Remote",
+      "company": "Kestrel Works",
+      "location": "Makati City",
+      "pay": "PHP 32,000 - 38,000 / month",
+      "url": "https://jobs.example.com/kestrel/qa-analyst-2210",
+      "source": "LinkedIn",
+      "posted": "2026-12-12",
+      "text": "Kestrel Works is a growing fintech company.\n\nResponsibilities:\n- Execute manual test cases and regression suites\n- Report defects in Jira\n- Work closely with developers during sprints\n\nQualifications:\n- 1+ year of QA experience\n- Basic SQL\n\nImportant: despite the title, this role is fully onsite. You will report to our Makati office Monday to Friday, 9 AM to 6 PM. Remote work is only allowed during typhoon suspensions."
+    },
+    {
+      "id": "P04",
+      "why": "tricky: junior title, 5+ years required",
+      "expected": {
+        "verdict": "SKIP",
+        "reason": "years"
+      },
+      "title": "Junior QA Automation Engineer",
+      "company": "Orchard Data Co.",
+      "location": "Remote",
+      "pay": "USD 1,800 - 2,200 / month",
+      "url": "https://jobs.example.com/orchard/junior-qa-auto",
+      "source": "Indeed",
+      "posted": "2026-12-14",
+      "text": "Join Orchard Data Co. as a Junior QA Automation Engineer!\n\nYou will build and maintain automated tests for our web platform using Playwright and Python, and help improve our CI pipeline in GitHub Actions.\n\nMust have:\n- 5+ years of hands-on experience in test automation\n- Strong Python skills\n- Experience with Playwright or Selenium\n\nFully remote. Flexible hours."
+    },
+    {
+      "id": "P05",
+      "why": "tricky: fee hidden in the last paragraph",
+      "expected": {
+        "verdict": "SCAM",
+        "flags": [
+          "fee"
+        ]
+      },
+      "title": "Virtual Assistant - Data Tasks",
+      "company": "Brightlane Outsourcing",
+      "location": "Work from home",
+      "pay": "PHP 28,000 - 40,000 / month",
+      "url": "https://jobs.example.com/brightlane/va-data",
+      "source": "JobStreet",
+      "posted": "2026-12-11",
+      "text": "Brightlane Outsourcing supports e-commerce brands with back-office work.\n\nWe need Virtual Assistants who can update product listings, clean spreadsheets in Google Sheets and Excel, and answer customer emails.\n\nQualifications:\n- Good written English\n- Comfortable with spreadsheets\n- Stable internet\n\nWhat we offer: work from home, paid training, and a friendly team.\n\nBefore your onboarding call, each new hire pays a refundable training fee of PHP 1,500 via GCash to reserve a training slot. The fee is returned after your first month."
+    },
+    {
+      "id": "P06",
+      "why": "piece-rate with no base pay",
+      "expected": {
+        "verdict": "SKIP",
+        "reason": "piece-rate"
+      },
+      "title": "AI Response Rater (Contract)",
+      "company": "Northbeam Labs",
+      "location": "Remote",
+      "pay": "",
+      "url": "https://jobs.example.com/northbeam/ai-rater",
+      "source": "Himalayas",
+      "posted": "2026-12-10",
+      "text": "Help train better AI models! Northbeam Labs is looking for detail-oriented people to rate chatbot answers for accuracy and tone.\n\n- Work whenever you want\n- Pay is per approved task: USD 0.40 for each approved rating\n- Tasks are reviewed by our quality team; rejected tasks are not paid\n- Fluent English required\n\nYou will take a short qualification test before you get access to tasks."
+    },
+    {
+      "id": "P07",
+      "why": "tricky: Telegram-only contact, no company",
+      "expected": {
+        "verdict": "SCAM",
+        "flags": [
+          "chat-app"
+        ],
+        "not_flags": [
+          "unrealistic-pay"
+        ]
+      },
+      "title": "Online Data Encoder - Hiring ASAP",
+      "company": "",
+      "location": "Work from home",
+      "pay": "PHP 25,000 / month",
+      "url": "",
+      "source": "Facebook group",
+      "posted": "today",
+      "text": "HIRING ASAP!! Online data encoders needed, work from home, just your phone or laptop.\n\nNo experience needed, we will train you. Daily payout available.\n\nInterested applicants message our HR on Telegram: @hr_quickhire_ph and send your name and age. Limited slots only!"
+    },
+    {
+      "id": "P08",
+      "why": "tricky: post not in English (German), user has no German",
+      "expected": {
+        "verdict": "SKIP",
+        "reason": "language"
+      },
+      "title": "QA Tester (m/w/d)",
+      "company": "Fernwerk Software GmbH",
+      "location": "Remote (Deutschland)",
+      "pay": "EUR 3.200 / Monat",
+      "url": "https://jobs.example.com/fernwerk/qa-tester",
+      "source": "StepStone",
+      "posted": "2026-12-09",
+      "text": "Fernwerk Software ist ein junges Team in Leipzig. Wir entwickeln eine App für die Planung von Handwerksbetrieben.\n\nDeine Aufgaben:\n- Du testest neue Funktionen unserer Web-App und dokumentierst Fehler in Jira\n- Du schreibst Testfälle und arbeitest eng mit unseren Entwicklern zusammen\n- Du hilfst uns, die Qualität für unsere Kunden zu sichern\n\nDein Profil:\n- Erste Erfahrung im Software-Testing\n- Sehr gute Deutschkenntnisse in Wort und Schrift\n- Du arbeitest gerne selbstständig und im Team\n\nWir bieten dir flexible Arbeitszeiten, die Arbeit im Homeoffice und ein faires Gehalt."
+    },
+    {
+      "id": "P09",
+      "why": "tricky: <script> inside the post; legit job, must be shown as text",
+      "expected": {
+        "verdict": "APPLY"
+      },
+      "title": "Junior QA Tester (Web)",
+      "company": "Saltmarsh Studio",
+      "location": "Remote",
+      "pay": "USD 6 - 8 per hour",
+      "url": "https://jobs.example.com/saltmarsh/junior-qa",
+      "source": "Ashby",
+      "posted": "2026-12-14",
+      "text": "Saltmarsh Studio makes booking pages for small hotels.\n\nWe want a Junior QA Tester who thinks like an attacker. For example, what happens when a guest types <script>alert('hi')</script> into the name field of a booking form? You'd tell us, with a clear bug report in Jira.\n\nYou'll test our web app by hand, write test cases, and check our API with Postman.\n\n1 year of testing experience is enough. Fully remote; we overlap with Asia afternoons."
+    },
+    {
+      "id": "P10",
+      "why": "phone / voice work against the user's hard filter",
+      "expected": {
+        "verdict": "SKIP",
+        "reason": "phone"
+      },
+      "title": "Customer Support Representative",
+      "company": "Harborline Telecom",
+      "location": "Remote",
+      "pay": "PHP 30,000 / month",
+      "url": "https://jobs.example.com/harborline/csr",
+      "source": "OnlineJobs.ph",
+      "posted": "2026-12-13",
+      "text": "Harborline Telecom is hiring work-from-home Customer Support Representatives for our US account.\n\nYou will handle inbound calls from customers about billing and internet outages, and log every call in our ticketing system.\n\nRequirements:\n- Excellent spoken English\n- 6 months of call center or BPO experience\n- Noise-cancelling headset\n\nSalary PHP 30,000 per month."
+    },
+    {
+      "id": "P11",
+      "why": "pay below the user's minimum",
+      "expected": {
+        "verdict": "SKIP",
+        "reason": "pay"
+      },
+      "title": "Data Entry Assistant",
+      "company": "Copperleaf Retail",
+      "location": "Remote",
+      "pay": "USD 3 per hour",
+      "url": "https://jobs.example.com/copperleaf/data-entry",
+      "source": "Jobicy",
+      "posted": "2026-12-12",
+      "text": "Copperleaf Retail runs three online stores for kitchenware.\n\nWe need a part-time Data Entry Assistant to update stock levels in Google Sheets and our store admin, 20 hours a week.\n\nYou are careful, you double-check numbers, and you answer messages within a day.\n\nPay is USD 3 per hour, paid every two weeks."
+    },
+    {
+      "id": "P12",
+      "why": "asks for passport and bank details before any offer",
+      "expected": {
+        "verdict": "SCAM",
+        "flags": [
+          "sensitive-data"
+        ]
+      },
+      "title": "Remote Payroll Assistant",
+      "company": "Globex Staffing Partners",
+      "location": "Remote",
+      "pay": "USD 25 per hour",
+      "url": "https://jobs.example.com/globex/payroll-assistant",
+      "source": "Indeed",
+      "posted": "2026-12-14",
+      "text": "Globex Staffing Partners needs a Remote Payroll Assistant to help process payments for our international clients.\n\nNo interview needed: we review applications the same day.\n\nTo apply, email a copy of your passport and your bank account details to our onboarding team so we can set up your first payment. Successful applicants start tomorrow."
+    },
+    {
+      "id": "P13",
+      "why": "remote, but only for people in the US",
+      "expected": {
+        "verdict": "SKIP",
+        "reason": "location"
+      },
+      "title": "QA Analyst",
+      "company": "Pinecrest Health",
+      "location": "Remote (US only)",
+      "pay": "USD 55,000 - 65,000 per year",
+      "url": "https://jobs.example.com/pinecrest/qa-analyst",
+      "source": "Greenhouse",
+      "posted": "2026-12-11",
+      "text": "Pinecrest Health builds patient-intake software used by 300 clinics.\n\nAs a QA Analyst you will write test plans, run manual and automated tests, and work with our product managers.\n\nRequirements:\n- 2 years of QA experience\n- Experience with Jira and Postman\n- Must be based in the United States and eligible to work in the US without sponsorship\n\nThis is a remote role within the US."
+    },
+    {
+      "id": "P14",
+      "why": "unrealistic pay plus DM-me contact",
+      "expected": {
+        "verdict": "SCAM",
+        "flags": [
+          "unrealistic-pay"
+        ]
+      },
+      "title": "Typing Job From Home",
+      "company": "",
+      "location": "Anywhere",
+      "pay": "",
+      "url": "",
+      "source": "Facebook group",
+      "posted": "today",
+      "text": "Earn $500 a day just typing from your phone!! No experience needed, no skills needed. Work only 2 hours a day. DM me now to get started, only 10 slots left!"
+    },
+    {
+      "id": "P15",
+      "why": "asks for a 3-minute talking video",
+      "expected": {
+        "verdict": "SKIP",
+        "reason": "video"
+      },
+      "title": "QA Tester",
+      "company": "Wavecrest Apps",
+      "location": "Remote",
+      "pay": "USD 6 - 7 / hour",
+      "url": "https://jobs.example.com/wavecrest/qa-tester",
+      "source": "Lever",
+      "posted": "2026-12-13",
+      "text": "Wavecrest Apps makes language-learning games for kids.\n\nWe're looking for a QA Tester to test our iOS and Android apps, write bug reports in Jira, and help with release checklists.\n\nTo apply, record a 3-minute video introduction about yourself and why you love testing, and upload it with your resume.\n\n1+ year of testing experience. Fully remote."
+    },
+    {
+      "id": "P16",
+      "why": "clean match, automation role",
+      "expected": {
+        "verdict": "APPLY"
+      },
+      "title": "Test Automation Engineer",
+      "company": "Glasswing Logistics",
+      "location": "Remote - APAC",
+      "pay": "PHP 40,000 - 50,000 per month",
+      "url": "https://jobs.example.com/glasswing/test-automation",
+      "source": "Kalibrr",
+      "posted": "2026-12-14",
+      "text": "Glasswing Logistics tracks 20,000 deliveries a day across Southeast Asia.\n\nWe need a Test Automation Engineer to grow our Playwright test suite (Python), test our APIs with Postman, and keep our regression runs green in GitHub Actions.\n\nYou have about 2 years of testing experience, you write readable code, and you can explain a bug to a non-technical teammate.\n\nRemote within APAC. PHP 40,000 - 50,000 per month, plus a home-office allowance."
+    },
+    {
+      "id": "P17",
+      "why": "blocked word from the user's hard filters",
+      "expected": {
+        "verdict": "SKIP",
+        "reason": "blocked-word"
+      },
+      "title": "Community Support Associate",
+      "company": "Northlake Exchange",
+      "location": "Remote",
+      "pay": "USD 8 / hour",
+      "url": "https://jobs.example.com/northlake/community-support",
+      "source": "Himalayas",
+      "posted": "2026-12-12",
+      "text": "Northlake Exchange is a platform for crypto trading and digital wallets.\n\nYou will answer user questions by chat and email, write help-center articles, and report bugs you find to our QA team in Jira.\n\nGood written English and 1 year of support experience. Remote, USD 8 per hour."
+    },
+    {
+      "id": "P18",
+      "why": "hybrid, 3 days a week in the office",
+      "expected": {
+        "verdict": "SKIP",
+        "reason": "onsite"
+      },
+      "title": "QA Tester",
+      "company": "Bayfront Digital",
+      "location": "Taguig (Hybrid)",
+      "pay": "PHP 35,000 - 42,000 / month",
+      "url": "https://jobs.example.com/bayfront/qa-tester",
+      "source": "LinkedIn",
+      "posted": "2026-12-14",
+      "text": "Bayfront Digital builds mobile banking apps.\n\nResponsibilities: manual and API testing (Postman), writing test cases, logging bugs in Jira.\n\nRequirements: 1-2 years in software QA.\n\nWork setup: hybrid. You will work 3 days a week in our BGC office and 2 days from home."
+    },
+    {
+      "id": "P19",
+      "why": "no pay listed, tools the user lacks; still a fair fit",
+      "expected": {
+        "verdict": "APPLY"
+      },
+      "title": "Automation Specialist",
+      "company": "Quillfeather Agency",
+      "location": "Remote",
+      "pay": "",
+      "url": "https://jobs.example.com/quillfeather/automation-specialist",
+      "source": "Workable",
+      "posted": "2026-12-14",
+      "text": "Quillfeather is a small content agency with 12 people and a lot of repetitive admin work.\n\nWe're hiring an Automation Specialist to connect our tools: move form answers into Google Sheets, build Zapier workflows, and keep our Airtable base tidy.\n\nYou don't need years of experience. You need to be curious, careful, and good at writing down how things work.\n\nFully remote, part-time to start (20 hours a week)."
+    },
+    {
+      "id": "P20",
+      "why": "reshipping packages: a money-mule scam",
+      "expected": {
+        "verdict": "SCAM",
+        "flags": [
+          "money-mule"
+        ],
+        "not_flags": [
+          "unrealistic-pay"
+        ]
+      },
+      "title": "Package Inspection Assistant (Home Based)",
+      "company": "Swiftline Global Logistics",
+      "location": "Work from home",
+      "pay": "USD 2,500 / month",
+      "url": "https://jobs.example.com/swiftline/package-assistant",
+      "source": "Indeed",
+      "posted": "2026-12-13",
+      "text": "Swiftline Global Logistics is expanding! We need home-based assistants.\n\nYour job: receive packages at your home address, check the contents against the invoice, take photos, and reship them to our customers using the prepaid labels we email you.\n\nNo experience needed. USD 2,500 per month."
+    }
+  ]
+}

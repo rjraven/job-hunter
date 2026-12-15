@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+dist/
+_site/
+.env
+.env.*
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+# files the .bat helpers build from the demo data
+demo/dashboard.html
+demo/resume.html
+demo/resume.pdf
+demo/portfolio.html

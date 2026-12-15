@@ -1,0 +1,96 @@
+{
+  "note": "Shared test cases. Every test file reads this one file. All data is fictional.",
+  "pay": [
+    {"text": "USD 7-9 / hour", "expected": ["USD", 7, 9, "hour"]},
+    {"text": "PHP 35,000 per month", "expected": ["PHP", 35000, 35000, "month"]},
+    {"text": "₱30k–35k monthly", "expected": ["PHP", 30000, 35000, "month"]},
+    {"text": "Rate: P250 per hour", "expected": ["PHP", 250, 250, "hour"], "bug": "B4"},
+    {"text": "EUR 2.800 per month", "expected": ["EUR", 2800, 2800, "month"], "bug": "B5"},
+    {"text": "EUR 1.234,56 per month", "expected": ["EUR", 1234.56, 1234.56, "month"]},
+    {"text": "USD 7.50 per hour", "expected": ["USD", 7.5, 7.5, "hour"]},
+    {"text": "$60k - $75k", "expected": ["USD", 60000, 75000, "year"]},
+    {"text": "USD 55,000 - 65,000 per year", "expected": ["USD", 55000, 65000, "year"]},
+    {"text": "Salary is 30,000 PHP per month", "expected": ["PHP", 30000, 30000, "month"]},
+    {"text": "£12.50/hr", "expected": ["GBP", 12.5, 12.5, "hour"]},
+    {"text": "USD 0.40 for each approved rating", "expected": ["USD", 0.4, 0.4, "task"]},
+    {"text": "no pay listed here", "expected": null}
+  ],
+  "in_period": [
+    {"pay": ["PHP", 25000, 25000, "month"], "target": "hour", "expected": [156.25, 156.25], "bug": "B1"},
+    {"pay": ["USD", 5, 6, "hour"], "target": "month", "expected": [800, 960]},
+    {"pay": ["USD", 9600, 9600, "year"], "target": "hour", "expected": [5, 5]}
+  ],
+  "years": [
+    {"text": "You need 5+ years of hands-on experience in test automation.", "expected": 5},
+    {"text": "Requirements: 3-5 yrs exp in QA.", "expected": 3},
+    {"text": "At least two years of experience with SQL.", "expected": 2},
+    {"text": "1-2 years of experience in software testing", "expected": 1},
+    {"text": "We have been in business for 10 years.", "expected": null},
+    {"text": "Applicants must be at least 18 years old.", "expected": null}
+  ],
+  "language": [
+    {"text": "Wir suchen eine Person für unser Team. Du testest neue Funktionen und dokumentierst Fehler. Wir bieten dir flexible Arbeitszeiten und die Arbeit im Homeoffice mit einem tollen Team, das sich auf dich freut und mit dir wachsen will.", "expected": "de"},
+    {"text": "Buscamos una persona para nuestro equipo de pruebas. Tu trabajo será probar las nuevas funciones de la aplicación y reportar los errores con claridad para que el equipo pueda corregirlos rápido y con calidad.", "expected": "es"},
+    {"text": "We are looking for a careful tester to join our team. You will test new features of our web app and report the bugs you find to the developers, and you will help us keep our releases calm and on time.", "expected": "en"},
+    {"text": "Short post.", "expected": ""}
+  ],
+  "tools": [
+    {"text": "Test our REST API with Postman and log bugs in Jira.", "has": ["Postman", "Jira", "REST API"], "not": []},
+    {"text": "PHP 32,000 monthly. Label text in Google Sheets.", "has": ["Google Sheets"], "not": ["PHP"], "bug": "B3"},
+    {"text": "Backend work in PHP and Laravel.", "has": ["PHP"], "not": []},
+    {"text": "You excel at finding bugs and you go above and beyond.", "has": [], "not": ["Excel", "Go"]},
+    {"text": "Advanced Excel (pivot tables, VLOOKUP) required.", "has": ["Excel", "Pivot tables", "VLOOKUP"], "not": []},
+    {"text": "Experience with C# and .NET, or Go and Rust.", "has": ["C#", ".NET", "Go", "Rust"], "not": []},
+    {"text": "Our team will react quickly to your questions on Slack.", "has": ["Slack"], "not": ["React"]}
+  ],
+  "scam": [
+    {"id": "neg-fee", "text": "We never charge a fee or ask for a deposit. Pay USD 7/hour.", "verdict": "OK", "flags": [], "not_flags": ["fee"]},
+    {"id": "fee-dollar", "text": "A $50 registration fee is required before training.", "verdict": "SCAM", "flags": ["fee"]},
+    {"id": "fee-gcash", "text": "Each new hire pays a refundable training fee of PHP 1,500 via GCash.", "verdict": "SCAM", "flags": ["fee"]},
+    {"id": "id-after-offer", "text": "After a written offer, HR will ask for a copy of your government ID for payroll.", "verdict": "OK", "flags": [], "not_flags": ["sensitive-data"]},
+    {"id": "id-before", "text": "To apply, email a copy of your passport and your bank account details.", "verdict": "SCAM", "flags": ["sensitive-data"]},
+    {"id": "telegram-no-company", "company": "", "text": "Message our HR on Telegram: @hr_quick to apply.", "verdict": "SCAM", "flags": ["chat-app", "no-company"]},
+    {"id": "whatsapp-real-company", "company": "Example Co", "url": "https://jobs.example.com/1", "text": "Questions? Message our recruiter on WhatsApp.", "verdict": "OK", "flags": ["chat-app"]},
+    {"id": "earn-per-day", "company": "", "text": "Earn $500 a day just typing from your phone, no experience needed!", "verdict": "SCAM", "flags": ["unrealistic-pay"]},
+    {"id": "normal-monthly-entry", "company": "Example Co", "url": "https://jobs.example.com/2", "text": "No experience needed. PHP 25,000 per month.", "verdict": "OK", "flags": [], "not_flags": ["unrealistic-pay"], "bug": "B1"},
+    {"id": "reship", "company": "Example Co", "url": "https://jobs.example.com/3", "text": "Receive packages at home and reship them with our labels.", "verdict": "SCAM", "flags": ["money-mule"]},
+    {"id": "script", "company": "Example Co", "url": "https://jobs.example.com/4", "text": "Try typing <script>alert('hi')</script> into the form.", "verdict": "OK", "flags": ["script-code"]},
+    {"id": "free-email-plus-dm", "company": "", "text": "Send your CV to fasthire.jobs@gmail.com or DM me.", "verdict": "SCAM", "flags": ["free-email", "dm-me"]}
+  ],
+  "fit": [
+    {"id": "remote-ok", "title": "QA Tester", "text": "Fully remote QA Tester. Postman, Jira. USD 7 per hour. 1 year of experience.", "fails": []},
+    {"id": "onsite-hidden", "title": "QA Tester - Remote", "text": "This role is fully onsite. You will report to our Makati office daily.", "fails": ["onsite"]},
+    {"id": "ph-only-remote", "title": "QA Tester", "text": "Remote. Applicants must be located in the Philippines. PHP 35,000 per month.", "fails": [], "bug": "B2"},
+    {"id": "city-onsite", "title": "QA Tester", "text": "Applicants must live in Cebu City area and work at our office.", "fails": ["onsite"]},
+    {"id": "us-only", "title": "QA Tester", "text": "Remote within the US. Must be based in the United States.", "fails": ["location"]},
+    {"id": "non-voice", "title": "Data Annotator", "text": "Remote, non-voice account, no phone calls involved.", "fails": []},
+    {"id": "voice", "title": "CSR", "text": "Remote. You will handle inbound calls from customers.", "fails": ["phone"]},
+    {"id": "video-long", "title": "QA Tester", "text": "Remote. Record a 3-minute video introduction.", "fails": ["video"]},
+    {"id": "no-video", "title": "QA Tester", "text": "Remote. No video introduction needed.", "fails": []},
+    {"id": "years-high", "title": "Junior QA", "text": "Remote. 5+ years of experience required.", "fails": ["years"]},
+    {"id": "pay-low", "title": "Data Entry", "text": "Remote. USD 3 per hour.", "fails": ["pay"]},
+    {"id": "pay-yearly-ok", "title": "QA Analyst", "text": "Remote. USD 9,600 per year.", "fails": []},
+    {"id": "piece", "title": "AI Rater", "text": "Remote. Pay is per approved task.", "fails": ["piece-rate"]},
+    {"id": "piece-with-base", "title": "Sales", "text": "Remote. Base salary plus commission per sale.", "fails": []},
+    {"id": "blocked", "title": "Support", "text": "Remote support for a crypto trading app.", "fails": ["blocked-word"]},
+    {"id": "fluent-german", "title": "QA Tester", "text": "Remote. Fluent German is required for this role.", "fails": ["language"]},
+    {"id": "fluent-english", "title": "QA Tester", "text": "Remote. Fluent English is required.", "fails": []}
+  ],
+  "company_match": [
+    ["Lumen Ridge", "Lumen Ridge Inc.", true],
+    ["Tidewell Analytics", "Tidewell Analytics Philippines", true],
+    ["Lumen Ridge", "Lumen Ridge Software", true],
+    ["Lumen Ridge", "Lumen Health", false],
+    ["Data", "Data Corp Global", false],
+    ["Kestrel Works", "KESTREL-WORKS", true],
+    ["Saltmarsh Studio", "Saltmarsh", true]
+  ],
+  "role_match": [
+    ["QA Tester", "Quality Assurance Tester", true],
+    ["Data Annotator (English)", "Data Annotator - English", true],
+    ["Junior QA Tester", "QA Tester (Remote)", true],
+    ["QA Tester", "Customer Success Manager", false],
+    ["Sr. Software Engineer", "Senior Software Engineer", true],
+    ["Data Analyst", "Data Annotator", false]
+  ]
+}

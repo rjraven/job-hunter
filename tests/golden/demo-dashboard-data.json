@@ -1,0 +1,597 @@
+{
+ "name": "Mika Santos",
+ "rows": [
+  {
+   "num": "1",
+   "date": "2026-12-01",
+   "site": "Workable",
+   "jobId": "LR-4471",
+   "url": "https://jobs.example.com/lumen-ridge/qa-4471",
+   "company": "Lumen Ridge",
+   "aliases": [
+    "Ridge Talent Partners"
+   ],
+   "role": "QA Tester (Manual + API)",
+   "pay": "USD 7–9/h",
+   "status": "SUBMITTED",
+   "notes": "Asked for USD 7/h, the bottom of their range.",
+   "answers": [
+    {
+     "q": "Expected hourly rate",
+     "a": "USD 7 per hour"
+    },
+    {
+     "q": "Years of experience with Postman",
+     "a": "2"
+    },
+    {
+     "q": "When can you start?",
+     "a": "One week after an offer."
+    },
+    {
+     "q": "Time zone overlap",
+     "a": "I can overlap 4 hours with UTC+8 afternoons, and more if a release needs it."
+    }
+   ],
+   "coverLetter": "Hi Lumen Ridge team,\n\nI read that your release notes are written for nurses, not engineers. That's the kind of care I like to test for: not just \"does it work\" but \"does it make sense to the person at the front desk\".\n\nFor the last year I've tested a clinic booking app three times a month. I wrote 210 test cases, found 64 bugs, and built a 40-test Playwright smoke suite that runs on every pull request. I test APIs in Postman every day and keep my Jira bugs short enough to act on in one read.\n\nI'm in Cebu (UTC+8) and can start one week after an offer.\n\nThanks for reading,\nMika",
+   "learn": {
+    "title": "Lumen Ridge · QA Tester (Manual + API)",
+    "meta": {
+     "job": "https://jobs.example.com/lumen-ridge/qa-4471",
+     "date": "2026-12-01"
+    },
+    "sections": [
+     {
+      "title": "Tools to learn",
+      "items": [
+       "Nothing new: the post asks for Postman and Jira, and you use both."
+      ]
+     },
+     {
+      "title": "Likely interview questions",
+      "items": [
+       "Walk us through the last bug you found that a developer couldn't reproduce.",
+       "How do you test an API endpoint that has no documentation yet?",
+       "Our release is Friday and you find a bug on Thursday night. What do you do?",
+       "How do you decide which test cases to run when there's no time for all of them?",
+       "What makes a bug report good?"
+      ]
+     },
+     {
+      "title": "My 3-sentence story",
+      "items": [
+       "At Example Clinic Software, bugs in the booking calendar kept coming back after fixes. I added a 40-test Playwright smoke suite that runs on every pull request. In three months, the same calendar bug never reached a release again."
+      ]
+     },
+     {
+      "title": "Company facts",
+      "items": [
+       "They ship every Friday, and their release notes are written for nurses, not engineers (from the post).",
+       "Their product schedules appointments for small clinics."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "num": "2",
+   "date": "2026-12-02",
+   "site": "JobStreet",
+   "jobId": "",
+   "url": "https://careers.example.com/tidewell/data-annotator",
+   "company": "Tidewell Analytics",
+   "aliases": [],
+   "role": "Data Annotator (English)",
+   "pay": "PHP 35,000/mo",
+   "status": "SUBMITTED",
+   "notes": "",
+   "answers": [
+    {
+     "q": "Expected salary",
+     "a": "PHP 35,000 per month"
+    },
+    {
+     "q": "Typing speed",
+     "a": "Not tested recently. I can take your typing test."
+    },
+    {
+     "q": "Do you have your own computer?",
+     "a": "Yes: a Windows 11 laptop with 16 GB RAM and 100 Mbps fiber, with mobile data as backup."
+    }
+   ],
+   "coverLetter": "Hi Tidewell team,\n\nLabelling retail and logistics data is careful, quiet work, and that's what I'm good at. In QA I spend my days following written rules exactly, and flagging the cases the rules don't cover.\n\nI've written 210 test cases from product guidelines, and my bug-report template cut reopened bugs from 1 in 4 to 1 in 10. I track everything in Google Sheets.\n\nI can start one week after an offer.\n\nMika",
+   "learn": {
+    "title": "Tidewell Analytics · Data Annotator (English)",
+    "meta": {
+     "job": "https://careers.example.com/tidewell/data-annotator",
+     "date": "2026-12-02"
+    },
+    "sections": [
+     {
+      "title": "Tools to learn",
+      "items": [
+       "Label Studio: an open-source labelling tool many annotation teams use. Start: label 20 sample texts in its online demo (about 1 hour)."
+      ]
+     },
+     {
+      "title": "Likely interview questions",
+      "items": [
+       "How do you stay consistent when the guidelines don't cover a case?",
+       "How fast can you label without losing accuracy?",
+       "Tell us about a time you found a mistake in someone else's data."
+      ]
+     },
+     {
+      "title": "My 3-sentence story",
+      "items": [
+       "My bug-report template turned vague reports into clear ones. I wrote down what every report must contain and checked new reports against it. Reopened bugs fell from 1 in 4 to 1 in 10."
+      ]
+     },
+     {
+      "title": "Company facts",
+      "items": [
+       "They label retail and logistics data for machine-learning teams (from the post)."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "num": "3",
+   "date": "2026-12-03",
+   "site": "Kalibrr",
+   "jobId": "GW-1180",
+   "url": "https://jobs.example.com/glasswing/test-automation",
+   "company": "Glasswing Logistics",
+   "aliases": [],
+   "role": "Test Automation Engineer",
+   "pay": "PHP 40–50k/mo",
+   "status": "SUBMITTED",
+   "notes": "",
+   "answers": [
+    {
+     "q": "Expected salary",
+     "a": "PHP 40,000 per month"
+    },
+    {
+     "q": "GitHub profile",
+     "a": "https://github.example.com/mika-santos"
+    },
+    {
+     "q": "Years with Playwright",
+     "a": "1"
+    }
+   ],
+   "coverLetter": "",
+   "learn": {
+    "title": "Glasswing Logistics · Test Automation Engineer",
+    "meta": {
+     "job": "https://jobs.example.com/glasswing/test-automation",
+     "date": "2026-12-03"
+    },
+    "sections": [
+     {
+      "title": "Tools to learn",
+      "items": [
+       "GitHub Actions: runs tests on every push. Start: add a workflow that runs pytest on a small repo (about 1 hour)."
+      ]
+     },
+     {
+      "title": "Likely interview questions",
+      "items": [
+       "How do you keep a Playwright suite from becoming flaky?",
+       "Which tests would you automate first for a delivery-tracking app?",
+       "How do you explain a failing test to a non-technical teammate?"
+      ]
+     },
+     {
+      "title": "My 3-sentence story",
+      "items": [
+       "Our smoke tests failed randomly about once a week. I replaced fixed waits with Playwright's auto-waiting checks and gave each test its own test data. Random failures stopped in the next month."
+      ]
+     },
+     {
+      "title": "Company facts",
+      "items": [
+       "They track 20,000 deliveries a day across Southeast Asia (from the post)."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "num": "4",
+   "date": "2026-12-04",
+   "site": "Ashby",
+   "jobId": "",
+   "url": "https://jobs.example.com/saltmarsh/junior-qa",
+   "company": "Saltmarsh Studio",
+   "aliases": [],
+   "role": "Junior QA Tester (Web)",
+   "pay": "USD 6–8/h",
+   "status": "SUBMITTED",
+   "notes": "",
+   "answers": [],
+   "coverLetter": "",
+   "learn": null
+  },
+  {
+   "num": "5",
+   "date": "2026-12-05",
+   "site": "Greenhouse",
+   "jobId": "MH-20931",
+   "url": "https://jobs.example.com/marigold/qa-analyst",
+   "company": "Marigold Health Systems",
+   "aliases": [],
+   "role": "QA Analyst",
+   "pay": "USD 1,400/mo",
+   "status": "WAITING ON USER",
+   "notes": "Paste the 8-character security code Greenhouse emailed you, then say \"done\" in the chat.",
+   "answers": [
+    {
+     "q": "Expected monthly rate",
+     "a": "USD 1,400 per month"
+    },
+    {
+     "q": "Work authorization",
+     "a": "Philippine citizen; I work as a contractor for foreign companies."
+    },
+    {
+     "q": "Have you tested healthcare software?",
+     "a": "Yes. I've tested a clinic booking app for a year, including patient-record screens."
+    }
+   ],
+   "coverLetter": "",
+   "learn": {
+    "title": "Marigold Health Systems · QA Analyst",
+    "meta": {
+     "job": "https://jobs.example.com/marigold/qa-analyst",
+     "date": "2026-12-05"
+    },
+    "sections": [
+     {
+      "title": "Tools to learn",
+      "items": [
+       "TestRail reports: build a weekly test-run report. Start: the \"Reports\" tab in a free trial (about 1 hour)."
+      ]
+     },
+     {
+      "title": "Likely interview questions",
+      "items": [
+       "How do you test a feature that handles patient data?",
+       "What do you check before you sign off a release?"
+      ]
+     },
+     {
+      "title": "My 3-sentence story",
+      "items": [
+       "Clinic staff reported double bookings only on Mondays. I compared the logs and found the bug only happened when two people booked in the same minute. I wrote a test for it, and the fix shipped that week."
+      ]
+     },
+     {
+      "title": "Company facts",
+      "items": [
+       "Check their website before the interview: the post gave few details."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "num": "6",
+   "date": "2026-12-07",
+   "site": "Workable",
+   "jobId": "",
+   "url": "https://jobs.example.com/quillfeather/automation-specialist",
+   "company": "Quillfeather Agency",
+   "aliases": [],
+   "role": "Automation Specialist",
+   "pay": "—",
+   "status": "SUBMITTED",
+   "notes": "",
+   "answers": [],
+   "coverLetter": "",
+   "learn": null
+  },
+  {
+   "num": "7",
+   "date": "2026-12-08",
+   "site": "LinkedIn",
+   "jobId": "OD-5520",
+   "url": "https://jobs.example.com/orchard/data-quality",
+   "company": "Orchard Data Co.",
+   "aliases": [],
+   "role": "Data Quality Analyst",
+   "pay": "PHP 38,000/mo",
+   "status": "WAITING ON USER",
+   "notes": "Take their 20-minute skills test. The link is in the email from Orchard Data Co.",
+   "answers": [
+    {
+     "q": "Expected salary",
+     "a": "PHP 38,000 per month"
+    },
+    {
+     "q": "SQL level",
+     "a": "Beginner: 1 year. I write SELECT queries with JOINs and GROUP BY."
+    }
+   ],
+   "coverLetter": "",
+   "learn": {
+    "title": "Orchard Data Co. · Data Quality Analyst",
+    "meta": {
+     "job": "https://jobs.example.com/orchard/data-quality",
+     "date": "2026-12-08"
+    },
+    "sections": [
+     {
+      "title": "Tools to learn",
+      "items": [
+       "dbt tests: checks that run on database tables. Start: the dbt \"jaffle shop\" tutorial (about 2 hours).",
+       "Looker Studio: dashboards from Google Sheets. Start: build one chart from a sheet you already have."
+      ]
+     },
+     {
+      "title": "Likely interview questions",
+      "items": [
+       "How would you find duplicate customers in a table with no clean IDs?",
+       "What SQL would you write to count rows with missing values per column?"
+      ]
+     },
+     {
+      "title": "My 3-sentence story",
+      "items": [
+       "A 10,000-row customer list had the same people typed in different ways. I built a cleaner with 81 shared test cases that merges real duplicates and flags unclear ones. It cleans the list in about 4 seconds."
+      ]
+     },
+     {
+      "title": "Company facts",
+      "items": [
+       "They expect a skills test after the first screen (from their email)."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "num": "8",
+   "date": "2026-12-09",
+   "site": "Himalayas",
+   "jobId": "",
+   "url": "https://jobs.example.com/northbeam/ai-evaluator",
+   "company": "Northbeam Labs",
+   "aliases": [],
+   "role": "AI Response Evaluator",
+   "pay": "USD 8/h",
+   "status": "SUBMITTED",
+   "notes": "",
+   "answers": [],
+   "coverLetter": "",
+   "learn": null
+  },
+  {
+   "num": "9",
+   "date": "2026-12-10",
+   "site": "Lever",
+   "jobId": "WC-311",
+   "url": "https://jobs.example.com/wavecrest/mobile-qa",
+   "company": "Wavecrest Apps",
+   "aliases": [],
+   "role": "Mobile QA Tester",
+   "pay": "USD 6–7/h",
+   "status": "FILLED",
+   "notes": "Form complete. Waiting for your yes before Submit.",
+   "answers": [],
+   "coverLetter": "",
+   "learn": null
+  },
+  {
+   "num": "10",
+   "date": "2026-12-11",
+   "site": "OnlineJobs.ph",
+   "jobId": "",
+   "url": "https://jobs.example.com/copperleaf/store-data",
+   "company": "Copperleaf Retail",
+   "aliases": [],
+   "role": "Store Data Assistant",
+   "pay": "USD 5.50/h",
+   "status": "SUBMITTED",
+   "notes": "",
+   "answers": [],
+   "coverLetter": "",
+   "learn": null
+  },
+  {
+   "num": "11",
+   "date": "2026-12-12",
+   "site": "Indeed",
+   "jobId": "BL-7781",
+   "url": "https://jobs.example.com/bayside/qa-edtech",
+   "company": "Bayside Learning Collective",
+   "aliases": [],
+   "role": "QA Tester (EdTech)",
+   "pay": "PHP 33,000/mo",
+   "status": "SUBMITTED",
+   "notes": "",
+   "answers": [],
+   "coverLetter": "",
+   "learn": null
+  },
+  {
+   "num": "12",
+   "date": "2026-12-13",
+   "site": "Workable",
+   "jobId": "",
+   "url": "https://jobs.example.com/fernhill/junior-test-engineer",
+   "company": "Fernhill Robotics",
+   "aliases": [],
+   "role": "Junior Test Engineer",
+   "pay": "USD 9/h",
+   "status": "FOUND",
+   "notes": "",
+   "answers": [],
+   "coverLetter": "",
+   "learn": null
+  },
+  {
+   "num": "13",
+   "date": "2026-12-14",
+   "site": "JobStreet",
+   "jobId": "KW-2215",
+   "url": "https://jobs.example.com/kestrel/software-tester",
+   "company": "Kestrel Works",
+   "aliases": [],
+   "role": "Software Tester",
+   "pay": "PHP 36,000/mo",
+   "status": "SUBMITTED",
+   "notes": "",
+   "answers": [
+    {
+     "q": "Expected salary",
+     "a": "PHP 36,000 per month"
+    },
+    {
+     "q": "Notice period",
+     "a": "One week after an offer."
+    }
+   ],
+   "coverLetter": "",
+   "learn": {
+    "title": "Kestrel Works · Software Tester",
+    "meta": {
+     "job": "https://jobs.example.com/kestrel/software-tester",
+     "date": "2026-12-14"
+    },
+    "sections": [
+     {
+      "title": "Tools to learn",
+      "items": [
+       "Nothing new for this post."
+      ]
+     },
+     {
+      "title": "Likely interview questions",
+      "items": [
+       "How do you test a money transfer feature?",
+       "What would you do if a developer says your bug \"works on my machine\"?"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "num": "14",
+   "date": "2026-12-14",
+   "site": "Lever",
+   "jobId": "",
+   "url": "https://jobs.example.com/harbor-vine/qa-ecommerce",
+   "company": "Harbor & Vine Foods",
+   "aliases": [],
+   "role": "QA Specialist, E-commerce",
+   "pay": "USD 7/h",
+   "status": "FOUND",
+   "notes": "",
+   "answers": [],
+   "coverLetter": "",
+   "learn": null
+  }
+ ],
+ "skipped": [
+  {
+   "date": "2026-12-03",
+   "site": "LinkedIn",
+   "search": "\"qa tester\" remote, past week",
+   "company": "Bayfront Digital",
+   "role": "QA Tester",
+   "reason": "hybrid work",
+   "flagText": "3 days a week in our BGC office",
+   "scam": false
+  },
+  {
+   "date": "2026-12-03",
+   "site": "LinkedIn",
+   "search": "\"qa tester\" remote, past week",
+   "company": "Brightlane Outsourcing",
+   "role": "Virtual Assistant",
+   "reason": "upfront training fee",
+   "flagText": "pays a refundable training fee of PHP 1,500 via GCash",
+   "scam": true
+  },
+  {
+   "date": "2026-12-03",
+   "site": "LinkedIn",
+   "search": "\"qa tester\" remote, past week",
+   "company": "Orchard Data Co.",
+   "role": "Junior QA Automation Engineer",
+   "reason": "asks for 5+ years",
+   "flagText": "5+ years of hands-on experience",
+   "scam": false
+  },
+  {
+   "date": "2026-12-08",
+   "site": "Facebook group",
+   "search": "data encoder work from home",
+   "company": "(no company name)",
+   "role": "Online Data Encoder",
+   "reason": "Telegram-only contact",
+   "flagText": "message our HR on Telegram: @hr_quickhire_ph",
+   "scam": true
+  },
+  {
+   "date": "2026-12-08",
+   "site": "Facebook group",
+   "search": "data encoder work from home",
+   "company": "(no company name)",
+   "role": "Typing Job From Home",
+   "reason": "unrealistic pay",
+   "flagText": "Earn $500 a day just typing from your phone",
+   "scam": true
+  },
+  {
+   "date": "2026-12-12",
+   "site": "Indeed",
+   "search": "data annotator remote",
+   "company": "Harborline Telecom",
+   "role": "Customer Support Representative",
+   "reason": "phone work",
+   "flagText": "handle inbound calls from customers",
+   "scam": false
+  },
+  {
+   "date": "2026-12-12",
+   "site": "Indeed",
+   "search": "data annotator remote",
+   "company": "Swiftline Global Logistics",
+   "role": "Package Inspection Assistant",
+   "reason": "reshipping packages",
+   "flagText": "receive packages at your home address … and reship them",
+   "scam": true
+  },
+  {
+   "date": "2026-12-12",
+   "site": "Indeed",
+   "search": "data annotator remote",
+   "company": "Copperleaf Retail",
+   "role": "Data Entry Assistant",
+   "reason": "pay below your minimum",
+   "flagText": "USD 3 per hour",
+   "scam": false
+  },
+  {
+   "date": "2026-12-12",
+   "site": "Indeed",
+   "search": "data annotator remote",
+   "company": "Pinecrest Health",
+   "role": "QA Analyst",
+   "reason": "only for people in the US",
+   "flagText": "Must be based in the United States",
+   "scam": false
+  }
+ ],
+ "warnings": [],
+ "demo": true,
+ "sources": [
+  "tracker.md",
+  "learn.md",
+  "profile.md"
+ ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "rjraven",
+  "description": "Plugins by RJ Raven Lariosa",
+  "owner": {
+    "name": "RJ Raven Lariosa",
+    "url": "https://github.com/rjraven"
+  },
+  "plugins": [
+    {
+      "name": "job-hunter",
+      "source": "./",
+      "description": "A careful job-search assistant: finds jobs that fit you, skips scams and duplicates, fills applications in your browser and stops before Submit."
+    }
+  ]
+}

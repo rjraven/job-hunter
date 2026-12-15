@@ -1,0 +1,40 @@
+{
+  "note": "FICTIONAL TEST DATA. Companies and links are made up (example.com).",
+  "tracker": "duplicates-tracker.md",
+  "cases": [
+    {
+      "id": "D01",
+      "why": "agency posts the same role under another name (alias in the tracker)",
+      "query": {"company": "Ridge Talent Partners", "role": "Quality Assurance Tester", "site": "Indeed",
+                "url": "https://jobs.example.com/ridge-talent/qa-881"},
+      "expected": "duplicate"
+    },
+    {
+      "id": "D02",
+      "why": "same role reposted on another site",
+      "query": {"company": "Tidewell Analytics Inc.", "role": "Data Annotator - English", "site": "LinkedIn",
+                "url": "https://linkedin.example.com/jobs/view/550012"},
+      "expected": "duplicate"
+    },
+    {
+      "id": "D03",
+      "why": "same job ID with a different title",
+      "query": {"company": "Kestrel Works", "role": "Software Tester", "site": "Workable", "job_id": "KW-2210"},
+      "expected": "duplicate"
+    },
+    {
+      "id": "D04",
+      "why": "same company, different role: not a duplicate",
+      "query": {"company": "Lumen Ridge", "role": "Customer Success Manager", "site": "Workable",
+                "url": "https://jobs.example.com/lumen-ridge/csm-9001"},
+      "expected": "new"
+    },
+    {
+      "id": "D05",
+      "why": "same title at a different company: not a duplicate",
+      "query": {"company": "Lumen Health", "role": "QA Tester", "site": "Indeed",
+                "url": "https://jobs.example.com/lumen-health/qa-77"},
+      "expected": "new"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="{{ name }}: {{ headline }}">
+<title>{{ name }} · Projects</title>
+<style>
+/*@tokens*/
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--n-0); color: var(--n-900); font: var(--w-regular) var(--text-16)/var(--leading-body) var(--font-sans); -webkit-font-smoothing: antialiased; }
+main { max-width: var(--content); margin: 0 auto; padding: var(--space-8) var(--space-5); }
+h1 { font-size: var(--text-40); line-height: var(--leading-tight); font-weight: var(--w-semibold); letter-spacing: -0.02em; margin: 0; overflow-wrap: anywhere; }
+.headline { font-size: var(--text-20); color: var(--n-600); margin: var(--space-2) 0 0; }
+.about { max-width: 640px; color: var(--n-800); margin: var(--space-5) 0 0; }
+h2 { font-size: var(--text-14); font-weight: var(--w-medium); color: var(--n-500); margin: var(--space-8) 0 0; }
+.projects { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-6); }
+.projects.one { grid-template-columns: minmax(0, 640px); }
+.project { border-top: var(--hairline); padding: var(--space-5) 0 var(--space-6); }
+.project h3 { margin: 0; font-size: var(--text-20); font-weight: var(--w-semibold); line-height: var(--leading-tight); overflow-wrap: anywhere; }
+.project h3 a { color: inherit; text-decoration: none; }
+.project h3 a:hover { color: var(--accent); }
+.project h3 .arrow { color: var(--accent); font-weight: var(--w-regular); margin-left: var(--space-1); }
+.project p { margin: var(--space-2) 0 0; color: var(--n-800); overflow-wrap: anywhere; }
+.project .numbers { color: var(--n-900); font-variant-numeric: tabular-nums; font-weight: var(--w-medium); font-size: var(--text-14); margin-top: var(--space-3); }
+.project .tools { color: var(--n-500); font-size: var(--text-14); margin-top: var(--space-1); }
+footer { margin-top: var(--space-7); padding-top: var(--space-5); border-top: var(--hairline); display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); font-size: var(--text-14); }
+footer a { color: var(--accent); text-decoration: none; }
+footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
+footer .note { color: var(--n-500); width: 100%; font-size: var(--text-12); margin-top: var(--space-3); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+@media (max-width: 720px) {
+  main { padding: var(--space-7) var(--space-4); }
+  h1 { font-size: var(--text-28); }
+  .headline { font-size: var(--text-16); }
+  .projects { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>{{ name }}</h1>
+    {{# headline }}<p class="headline">{{ headline }}</p>{{/ headline }}
+    {{# summary }}<p class="about">{{ summary }}</p>{{/ summary }}
+  </header>
+  <h2>{{ projects_label }}</h2>
+  <ul class="projects{{# single }} one{{/ single }}">
+    {{# projects }}<li class="project">
+      <h3>{{# link }}<a href="{{ link }}">{{ title }}<span class="arrow" aria-hidden="true">↗</span></a>{{/ link }}{{^ link }}{{ title }}{{/ link }}</h3>
+      {{# summary }}<p>{{ summary }}</p>{{/ summary }}
+      {{# numbers }}<p class="numbers">{{ numbers }}</p>{{/ numbers }}
+      {{# tools }}<p class="tools">{{ tools }}</p>{{/ tools }}
+    </li>{{/ projects }}
+  </ul>
+  <footer>
+    {{# contact }}<a href="{{ href }}">{{ text }}</a>{{/ contact }}
+    {{# note }}<p class="note">{{ note }}</p>{{/ note }}
+  </footer>
+</main>
+</body>
+</html>

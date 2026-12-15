@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mika Santos · Resume</title>
+<style>
+/* job-hunter design tokens. Inlined into every page at build time (see design/DESIGN.md). */
+:root {
+  color-scheme: light dark;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+  --text-12: 12px; --text-14: 14px; --text-16: 16px; --text-20: 20px; --text-28: 28px; --text-40: 40px;
+  --leading-body: 1.5; --leading-tight: 1.2;
+  --w-regular: 400; --w-medium: 500; --w-semibold: 600;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
+  --radius-control: 6px; --radius-surface: 10px;
+  --content: 960px;
+  --ease: cubic-bezier(0.2, 0, 0, 1); --dur-fast: 120ms; --dur: 180ms;
+
+  --n-0: #FFFFFF; --n-50: #F7F7F8; --n-100: #EFEFF2; --n-200: #E4E4E8; --n-300: #CDCDD3;
+  --n-500: #6E6E78; --n-600: #5C5C66; --n-800: #2A2A30; --n-900: #151518;
+  --accent: #2F54D1; --accent-hover: #2546B4; --on-accent: #FFFFFF;
+  --st-submitted: #1E8A4F; --st-waiting: #B86E00; --st-skipped: #8C8C96; --st-scam: #C8361F;
+  --waiting-surface: #FFF8EB; --waiting-line: #F1DDB5;
+  --scrim: rgba(21, 21, 24, 0.32);
+  --hairline: 1px solid var(--n-200);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --n-0: #111113; --n-50: #17171A; --n-100: #1E1E22; --n-200: #2A2A30; --n-300: #3A3A42;
+    --n-500: #8A8A94; --n-600: #A3A3AD; --n-800: #D4D4DA; --n-900: #EDEDEF;
+    --accent: #8EA6FF; --accent-hover: #A9BBFF; --on-accent: #111113;
+    --st-submitted: #3FBF78; --st-waiting: #E7A43A; --st-skipped: #7A7A84; --st-scam: #F2664F;
+    --waiting-surface: #221B0F; --waiting-line: #4A3A1C;
+    --scrim: rgba(0, 0, 0, 0.55);
+  }
+}
+/* The hidden attribute must always win over display rules such as display: flex. */
+[hidden] { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur: 0ms; }
+  *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; scroll-behavior: auto !important; }
+}
+
+/* A resume is a printed document: it always uses the light palette. */
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--n-50); font-family: var(--font-sans); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page {
+  --ink: #151518; --muted: #5C5C66; --faint: #6E6E78; --line: #E4E4E8; --accent-print: #2F54D1;
+  width: 210mm; min-height: 297mm; margin: 24px auto; background: #FFFFFF; color: var(--ink);
+  padding: 15mm 17mm; font-size: 10pt; line-height: 1.42; border: 1px solid var(--n-200);
+}
+.d2 .page { padding: 12mm 15mm; line-height: 1.38; }
+.d3 .page { padding: 11mm 14mm; font-size: 9.4pt; line-height: 1.36; }
+header { margin-bottom: 5mm; }
+h1 { font-size: 21pt; font-weight: 600; letter-spacing: -0.01em; line-height: 1.15; margin: 0; }
+.headline { font-size: 11pt; color: var(--ink); margin: 1.2mm 0 0; }
+.contact { margin: 2mm 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 9pt; display: flex; flex-wrap: wrap; gap: 0.4mm 5mm; }
+a { color: inherit; text-decoration: none; }
+h2 {
+  font-size: 8.5pt; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-print);
+  margin: 5mm 0 2mm; padding-bottom: 1.2mm; border-bottom: 0.6pt solid var(--line);
+}
+.d2 h2, .d3 h2 { margin-top: 3.8mm; }
+p { margin: 0; }
+.entry { margin-top: 2.6mm; break-inside: avoid; }
+.entry:first-of-type { margin-top: 0; }
+.d2 .entry, .d3 .entry { margin-top: 2mm; }
+.entry-head { display: flex; justify-content: space-between; gap: 4mm; align-items: baseline; }
+.entry-head .what { font-weight: 600; }
+.entry-head .what span { font-weight: 400; }
+.entry-head .when { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; font-size: 9pt; }
+.where { color: var(--muted); font-size: 9pt; }
+ul.points { margin: 1mm 0 0; padding-left: 4.2mm; }
+ul.points li { margin: 0.6mm 0; padding-left: 0.6mm; }
+.link { color: var(--muted); font-size: 9pt; overflow-wrap: anywhere; }
+.numbers { font-variant-numeric: tabular-nums; }
+.tools { color: var(--muted); font-size: 9pt; }
+.list { margin: 0; padding: 0; list-style: none; }
+.list li { margin: 0.6mm 0; }
+.row { display: flex; gap: 2mm; }
+.label { font-weight: 600; flex: none; }
+@media print {
+  body { background: #FFFFFF; }
+  .page { margin: 0; border: 0; width: auto; min-height: 0; }
+}
+@media screen and (max-width: 860px) {
+  .page { width: auto; min-height: 0; margin: 0; border: 0; padding: 24px 20px; }
+  .entry-head { flex-direction: column; gap: 0; }
+}
+</style>
+</head>
+<body class="d1">
+<main class="page">
+  <header>
+    <h1>Mika Santos</h1>
+    <p class="headline">QA Tester · Manual, API and automation testing</p>
+    <ul class="contact">
+      <li><a href="mailto:mika.santos@example.com">mika.santos@example.com</a></li><li>+63 900 000 0000</li><li>Cebu City, Philippines</li><li><a href="https://github.example.com/mika-santos">github.example.com/mika-santos</a></li><li><a href="https://mika-santos.example.com">mika-santos.example.com</a></li>
+    </ul>
+  </header>
+
+  <section><h2>Summary</h2><p>QA tester with 2 years of manual and API testing for web and mobile apps. I write bug reports developers can act on in one read, and small Playwright and Python suites that catch the same bug twice. Calm under release-day pressure.</p></section>
+
+  <section><h2>Experience</h2>
+    <div class="entry">
+      <div class="entry-head"><div class="what">QA Tester (contract)<span>, Example Clinic Software</span></div><div class="when">Mar 2025 – Present</div></div>
+      <div class="where">Remote</div>
+      <ul class="points"><li>Tested 3 releases a month for a clinic booking web app; wrote 210 test cases in TestRail.</li><li>Found 64 bugs in 2025, 11 of them before they reached a release.</li><li>Built a 40-test Playwright smoke suite in Python that runs on every pull request.</li></ul>
+    </div><div class="entry">
+      <div class="entry-head"><div class="what">QA Intern<span>, Example Payments Startup</span></div><div class="when">Jun 2024 – Aug 2024</div></div>
+      <div class="where">Cebu City</div>
+      <ul class="points"><li>Tested the checkout API with Postman: 120 requests in 9 collections.</li><li>Wrote the team&#x27;s first bug-report template; reopen rate fell from 1 in 4 bugs to 1 in 10.</li></ul>
+    </div>
+  </section>
+
+  <section><h2>Projects</h2>
+    <div class="entry">
+      <div class="entry-head"><div class="what">Contact list cleaner</div><div class="link"><a href="https://github.example.com/mika-santos/contact-cleaner">github.example.com/mika-santos/contact-cleaner</a></div></div>
+      <p>Turns messy customer lists into one clean format and flags rows a person should check. <span class="numbers">81 shared test cases; 10,000 rows in about 4 seconds.</span></p>
+      
+      <p class="tools">Tools: Python, pytest</p>
+    </div><div class="entry">
+      <div class="entry-head"><div class="what">API smoke tests</div><div class="link"><a href="https://github.example.com/mika-santos/api-smoke">github.example.com/mika-santos/api-smoke</a></div></div>
+      <p>Postman and Python checks for a public weather API, run every night. <span class="numbers">35 checks; caught 2 real schema changes in 3 months.</span></p>
+      
+      <p class="tools">Tools: Postman, Python, GitHub Actions</p>
+    </div><div class="entry">
+      <div class="entry-head"><div class="what">Bug report kit</div><div class="link"><a href="https://mika-santos.example.com/bug-kit">mika-santos.example.com/bug-kit</a></div></div>
+      <p>A one-page template and checklist for bug reports that developers can act on. <span class="numbers">Used by 2 teams; reopened bugs fell from 25% to 10%.</span></p>
+      
+      <p class="tools">Tools: Notion</p>
+    </div>
+  </section>
+
+  <section><h2>Skills</h2><p>Manual testing, Postman, Jira, Python, Playwright, SQL, Excel, Google Sheets, Git</p></section>
+
+  <section><h2>Education</h2><ul class="list"><li>BS Information Technology, Example State University, 2024, cum laude</li></ul></section>
+
+  <section><h2>Certifications</h2><ul class="list"><li>ISTQB Certified Tester Foundation Level (CTFL), 2025</li></ul></section>
+
+  <section><h2>Languages</h2><p>English (C1), Filipino (native), Cebuano (native)</p></section>
+</main>
+</body>
+</html>

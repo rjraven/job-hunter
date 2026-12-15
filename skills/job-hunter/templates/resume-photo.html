@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ name }} · Resume</title>
+<style>
+/*@tokens*/
+/* A resume is a printed document: it always uses the light palette. */
+@page { size: {{ paper_css }}; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--n-50); font-family: var(--font-sans); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page {
+  --ink: #151518; --muted: #5C5C66; --faint: #6E6E78; --line: #E4E4E8; --accent-print: #2F54D1;
+  width: {{ paper_width }}; min-height: {{ paper_height }}; margin: 24px auto; background: #FFFFFF; color: var(--ink);
+  padding: 15mm 17mm; font-size: 10pt; line-height: 1.42; border: 1px solid var(--n-200);
+}
+.d2 .page { padding: 12mm 15mm; line-height: 1.38; }
+.d3 .page { padding: 11mm 14mm; font-size: 9.4pt; line-height: 1.36; }
+header { margin-bottom: 5mm; display: flex; gap: 6mm; align-items: center; }
+.photo { width: 30mm; height: 30mm; border-radius: 6px; object-fit: cover; flex: none; background: var(--line); }
+.d2 .photo, .d3 .photo { width: 26mm; height: 26mm; }
+h1 { font-size: 21pt; font-weight: 600; letter-spacing: -0.01em; line-height: 1.15; margin: 0; }
+.headline { font-size: 11pt; color: var(--ink); margin: 1.2mm 0 0; }
+.contact { margin: 2mm 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 9pt; display: flex; flex-wrap: wrap; gap: 0.4mm 5mm; }
+a { color: inherit; text-decoration: none; }
+h2 {
+  font-size: 8.5pt; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-print);
+  margin: 5mm 0 2mm; padding-bottom: 1.2mm; border-bottom: 0.6pt solid var(--line);
+}
+.d2 h2, .d3 h2 { margin-top: 3.8mm; }
+p { margin: 0; }
+.entry { margin-top: 2.6mm; break-inside: avoid; }
+.entry:first-of-type { margin-top: 0; }
+.d2 .entry, .d3 .entry { margin-top: 2mm; }
+.entry-head { display: flex; justify-content: space-between; gap: 4mm; align-items: baseline; }
+.entry-head .what { font-weight: 600; }
+.entry-head .what span { font-weight: 400; }
+.entry-head .when { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; font-size: 9pt; }
+.where { color: var(--muted); font-size: 9pt; }
+ul.points { margin: 1mm 0 0; padding-left: 4.2mm; }
+ul.points li { margin: 0.6mm 0; padding-left: 0.6mm; }
+.link { color: var(--muted); font-size: 9pt; overflow-wrap: anywhere; }
+.numbers { font-variant-numeric: tabular-nums; }
+.tools { color: var(--muted); font-size: 9pt; }
+.list { margin: 0; padding: 0; list-style: none; }
+.list li { margin: 0.6mm 0; }
+.row { display: flex; gap: 2mm; }
+.label { font-weight: 600; flex: none; }
+@media print {
+  body { background: #FFFFFF; }
+  .page { margin: 0; border: 0; width: auto; min-height: 0; }
+}
+@media screen and (max-width: 860px) {
+  .page { width: auto; min-height: 0; margin: 0; border: 0; padding: 24px 20px; }
+  .entry-head { flex-direction: column; gap: 0; }
+}
+</style>
+</head>
+<body class="{{ density }}">
+<main class="page">
+  <header>
+    {{# photo_src }}<img class="photo" src="{{ photo_src }}" alt="Photo of {{ name }}">{{/ photo_src }}
+    <div class="id">
+    <h1>{{ name }}</h1>
+    {{# headline }}<p class="headline">{{ headline }}</p>{{/ headline }}
+    <ul class="contact">
+      {{# contact }}<li>{{# href }}<a href="{{ href }}">{{ text }}</a>{{/ href }}{{^ href }}{{ text }}{{/ href }}</li>{{/ contact }}
+    </ul>
+    </div>
+  </header>
+
+  {{# summary }}<section><h2>Summary</h2><p>{{ summary }}</p></section>{{/ summary }}
+
+  {{# has_experience }}<section><h2>Experience</h2>
+    {{# experience }}<div class="entry">
+      <div class="entry-head"><div class="what">{{ role }}{{# company }}<span>, {{ company }}</span>{{/ company }}</div><div class="when">{{ dates }}</div></div>
+      {{# location }}<div class="where">{{ location }}</div>{{/ location }}
+      {{# has_bullets }}<ul class="points">{{# bullets }}<li>{{ . }}</li>{{/ bullets }}</ul>{{/ has_bullets }}
+    </div>{{/ experience }}
+  </section>{{/ has_experience }}
+
+  {{# has_projects }}<section><h2>Projects</h2>
+    {{# projects }}<div class="entry">
+      <div class="entry-head"><div class="what">{{ title }}</div>{{# link_text }}<div class="link"><a href="{{ link }}">{{ link_text }}</a></div>{{/ link_text }}</div>
+      {{# summary }}<p>{{ summary }}{{# numbers }} <span class="numbers">{{ numbers }}</span>{{/ numbers }}</p>{{/ summary }}
+      {{^ summary }}{{# numbers }}<p class="numbers">{{ numbers }}</p>{{/ numbers }}{{/ summary }}
+      {{# tools }}<p class="tools">Tools: {{ tools }}</p>{{/ tools }}
+    </div>{{/ projects }}
+  </section>{{/ has_projects }}
+
+  {{# skills }}<section><h2>Skills</h2><p>{{ skills }}</p></section>{{/ skills }}
+
+  {{# has_education }}<section><h2>Education</h2><ul class="list">{{# education }}<li>{{ . }}</li>{{/ education }}</ul></section>{{/ has_education }}
+
+  {{# has_certificates }}<section><h2>Certifications</h2><ul class="list">{{# certificates }}<li>{{ . }}</li>{{/ certificates }}</ul></section>{{/ has_certificates }}
+
+  {{# languages }}<section><h2>Languages</h2><p>{{ languages }}</p></section>{{/ languages }}
+</main>
+</body>
+</html>

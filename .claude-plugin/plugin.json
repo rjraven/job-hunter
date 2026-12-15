@@ -1,0 +1,22 @@
+{
+  "name": "job-hunter",
+  "displayName": "job-hunter",
+  "version": "1.0.0",
+  "description": "A careful job-search assistant: finds jobs that fit your profile, skips scams and duplicates, fills applications in your browser and stops before Submit for your yes.",
+  "author": {
+    "name": "RJ Raven Lariosa",
+    "url": "https://github.com/rjraven"
+  },
+  "homepage": "https://rjraven.github.io/job-hunter/",
+  "repository": "https://github.com/rjraven/job-hunter",
+  "license": "MIT",
+  "keywords": [
+    "jobs",
+    "job search",
+    "resume",
+    "applications",
+    "career",
+    "scam check"
+  ],
+  "icon": "./.claude-plugin/icon.png"
+}

@@ -1,0 +1,39 @@
+/* job-hunter design tokens. Inlined into every page at build time (see design/DESIGN.md). */
+:root {
+  color-scheme: light dark;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+  --text-12: 12px; --text-14: 14px; --text-16: 16px; --text-20: 20px; --text-28: 28px; --text-40: 40px;
+  --leading-body: 1.5; --leading-tight: 1.2;
+  --w-regular: 400; --w-medium: 500; --w-semibold: 600;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
+  --radius-control: 6px; --radius-surface: 10px;
+  --content: 960px;
+  --ease: cubic-bezier(0.2, 0, 0, 1); --dur-fast: 120ms; --dur: 180ms;
+
+  --n-0: #FFFFFF; --n-50: #F7F7F8; --n-100: #EFEFF2; --n-200: #E4E4E8; --n-300: #CDCDD3;
+  --n-500: #6E6E78; --n-600: #5C5C66; --n-800: #2A2A30; --n-900: #151518;
+  --accent: #2F54D1; --accent-hover: #2546B4; --on-accent: #FFFFFF;
+  --st-submitted: #1E8A4F; --st-waiting: #B86E00; --st-skipped: #8C8C96; --st-scam: #C8361F;
+  --waiting-surface: #FFF8EB; --waiting-line: #F1DDB5;
+  --scrim: rgba(21, 21, 24, 0.32);
+  --hairline: 1px solid var(--n-200);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --n-0: #111113; --n-50: #17171A; --n-100: #1E1E22; --n-200: #2A2A30; --n-300: #3A3A42;
+    --n-500: #8A8A94; --n-600: #A3A3AD; --n-800: #D4D4DA; --n-900: #EDEDEF;
+    --accent: #8EA6FF; --accent-hover: #A9BBFF; --on-accent: #111113;
+    --st-submitted: #3FBF78; --st-waiting: #E7A43A; --st-skipped: #7A7A84; --st-scam: #F2664F;
+    --waiting-surface: #221B0F; --waiting-line: #4A3A1C;
+    --scrim: rgba(0, 0, 0, 0.55);
+  }
+}
+/* The hidden attribute must always win over display rules such as display: flex. */
+[hidden] { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur: 0ms; }
+  *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; scroll-behavior: auto !important; }
+}

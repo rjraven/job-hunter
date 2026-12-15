@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>{{ title }}</title>
+<style>
+/*@tokens*/
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--n-0); color: var(--n-900);
+  font: var(--w-regular) var(--text-16)/var(--leading-body) var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: var(--content); margin: 0 auto; padding: var(--space-7) var(--space-5) var(--space-8); }
+h1, h2, h3 { margin: 0; line-height: var(--leading-tight); font-weight: var(--w-semibold); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.num, time, .pay { font-variant-numeric: tabular-nums; }
+.mono { font-family: var(--font-mono); font-size: 0.875em; }
+.muted { color: var(--n-600); }
+.faint { color: var(--n-500); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip { position: absolute; left: var(--space-4); top: -100px; background: var(--n-0); padding: var(--space-2) var(--space-3); border-radius: var(--radius-control); }
+.skip:focus { top: var(--space-4); }
+
+/* header */
+.greet { font-size: var(--text-28); letter-spacing: -0.01em; }
+.summary { margin: var(--space-2) 0 0; color: var(--n-600); }
+
+/* needs you */
+.needs { margin-top: var(--space-6); background: var(--waiting-surface); border: 1px solid var(--waiting-line); border-radius: var(--radius-surface); padding: var(--space-4) var(--space-5); }
+.needs h2 { font-size: var(--text-14); font-weight: var(--w-semibold); display: flex; align-items: center; gap: var(--space-2); }
+.needs ul { list-style: none; margin: var(--space-3) 0 0; padding: 0; }
+.needs li { display: grid; grid-template-columns: 1fr auto; gap: var(--space-1) var(--space-4); padding: var(--space-3) 0; border-top: 1px solid var(--waiting-line); }
+.needs li:first-child { border-top: 0; padding-top: 0; }
+.needs li:last-child { padding-bottom: 0; }
+.needs .who { font-weight: var(--w-medium); }
+.needs .what { grid-column: 1; grid-row: 2; color: var(--n-800); }
+.needs .go { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: var(--text-14); white-space: nowrap; }
+.needs .go button { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; }
+.needs .go button:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* pipeline */
+.pipeline { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin: var(--space-6) 0 0; padding: 0; }
+.pipeline div { display: flex; align-items: baseline; gap: var(--space-2); }
+.pipeline dt { order: 2; color: var(--n-600); font-size: var(--text-14); }
+.pipeline dd { order: 1; margin: 0; font-size: var(--text-20); font-weight: var(--w-semibold); font-variant-numeric: tabular-nums; }
+
+/* controls */
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: var(--space-6); }
+.search { flex: 1 1 260px; position: relative; }
+.search input {
+  width: 100%; height: 40px; padding: 0 var(--space-3); font: inherit; font-size: var(--text-16); color: var(--n-900);
+  background: var(--n-0); border: 1px solid var(--n-300); border-radius: var(--radius-control);
+  transition: border-color var(--dur-fast) var(--ease);
+}
+.search input::placeholder { color: var(--n-500); }
+.search input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.chip {
+  height: 32px; padding: 0 var(--space-3); font: inherit; font-size: var(--text-14); color: var(--n-600);
+  background: transparent; border: 1px solid var(--n-200); border-radius: var(--radius-control); cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.chip:hover { background: var(--n-50); color: var(--n-900); }
+.chip[aria-pressed="true"] { background: var(--n-100); border-color: var(--n-300); color: var(--n-900); font-weight: var(--w-medium); }
+.chip .num { color: var(--n-500); margin-left: var(--space-1); }
+.chip[aria-pressed="true"] .num { color: var(--n-600); } /* faint text is only for --n-0 and --n-50 backgrounds */
+
+/* table */
+table { width: 100%; border-collapse: collapse; margin-top: var(--space-4); font-size: var(--text-14); }
+caption { text-align: left; }
+th { text-align: left; font-weight: var(--w-medium); color: var(--n-500); font-size: var(--text-12); padding: var(--space-2) var(--space-3); border-bottom: var(--hairline); white-space: nowrap; }
+td { padding: var(--space-3); border-bottom: var(--hairline); vertical-align: top; }
+th:first-child, td:first-child { padding-left: 0; }
+th:last-child, td:last-child { padding-right: 0; text-align: right; }
+tbody tr { cursor: pointer; transition: background-color var(--dur-fast) var(--ease); }
+tbody tr:hover { background: var(--n-50); }
+.co { font: inherit; font-weight: var(--w-medium); color: var(--n-900); background: none; border: 0; padding: 0; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+.co-role { display: none; color: var(--n-600); font-weight: var(--w-regular); }
+td.role { color: var(--n-800); overflow-wrap: anywhere; }
+td.pay { color: var(--n-600); white-space: nowrap; }
+td.date { color: var(--n-500); white-space: nowrap; }
+.status { display: inline-flex; align-items: center; gap: var(--space-2); white-space: nowrap; color: var(--n-800); vertical-align: top; }
+.dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--st-skipped); }
+.dot.submitted { background: var(--st-submitted); }
+.dot.waiting { background: var(--st-waiting); }
+.dot.scam { background: var(--st-scam); }
+.dot.open { background: transparent; box-shadow: inset 0 0 0 1.5px var(--n-500); }
+.empty { padding: var(--space-7) 0; text-align: center; color: var(--n-600); }
+.empty strong { display: block; color: var(--n-900); font-weight: var(--w-semibold); font-size: var(--text-16); margin-bottom: var(--space-1); }
+.linkish { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; }
+.linkish:hover { text-decoration: underline; text-underline-offset: 3px; }
+.more { margin-top: var(--space-4); font-size: var(--text-14); }
+
+/* skipped */
+details.skipped { margin-top: var(--space-7); border-top: var(--hairline); padding-top: var(--space-4); }
+details.skipped > summary { cursor: pointer; font-weight: var(--w-medium); list-style: none; display: inline-flex; align-items: center; gap: var(--space-2); }
+details.skipped > summary::-webkit-details-marker { display: none; }
+details.skipped > summary::before { content: ""; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform var(--dur-fast) var(--ease); margin-right: var(--space-1); }
+details.skipped[open] > summary::before { transform: rotate(45deg); }
+details.skipped h3 { font-size: var(--text-14); margin: var(--space-5) 0 var(--space-2); color: var(--n-600); font-weight: var(--w-medium); }
+.skip-list { list-style: none; margin: 0; padding: 0; }
+.skip-list li { padding: var(--space-3) 0; border-bottom: var(--hairline); font-size: var(--text-14); }
+.skip-list .who { font-weight: var(--w-medium); overflow-wrap: anywhere; }
+.skip-list .why { color: var(--n-600); margin-top: var(--space-1); overflow-wrap: anywhere; }
+.skip-list q { display: block; margin-top: var(--space-2); padding: var(--space-2) var(--space-3); background: var(--n-50); border-radius: var(--radius-control); font-family: var(--font-mono); font-size: var(--text-12); color: var(--n-800); quotes: none; overflow-wrap: anywhere; }
+.skip-list .meta { color: var(--n-500); font-size: var(--text-12); margin-top: var(--space-1); }
+
+footer { margin-top: var(--space-7); font-size: var(--text-12); color: var(--n-500); }
+
+/* panel */
+.scrim { position: fixed; inset: 0; background: var(--scrim); opacity: 0; transition: opacity var(--dur) var(--ease); }
+.panel {
+  position: fixed; top: 0; right: 0; bottom: 0; width: min(480px, 100%); background: var(--n-0);
+  border-left: var(--hairline); overflow-y: auto; padding: var(--space-6) var(--space-5) var(--space-7);
+  transform: translateX(16px); opacity: 0; transition: transform var(--dur) var(--ease), opacity var(--dur) var(--ease);
+}
+.is-open .scrim { opacity: 1; }
+.is-open .panel { transform: none; opacity: 1; }
+.panel-head { display: flex; align-items: flex-start; gap: var(--space-4); }
+.panel h2 { font-size: var(--text-20); flex: 1; overflow-wrap: anywhere; }
+.close { flex: none; width: 32px; height: 32px; margin: -4px -6px 0 0; border: 0; border-radius: var(--radius-control); background: transparent; color: var(--n-600); font: inherit; font-size: 20px; line-height: 1; cursor: pointer; }
+.close:hover { background: var(--n-50); color: var(--n-900); }
+.panel .sub { margin-top: var(--space-2); color: var(--n-800); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.panel .facts { margin-top: var(--space-1); font-size: var(--text-14); color: var(--n-600); }
+.panel .joblink { display: inline-block; margin-top: var(--space-3); font-size: var(--text-14); }
+.panel section { margin-top: var(--space-6); }
+.panel section h3 { font-size: var(--text-12); font-weight: var(--w-medium); color: var(--n-500); padding-bottom: var(--space-2); border-bottom: var(--hairline); margin-bottom: var(--space-3); }
+.panel .your-turn { background: var(--waiting-surface); border: 1px solid var(--waiting-line); border-radius: var(--radius-surface); padding: var(--space-3) var(--space-4); margin-top: var(--space-5); font-size: var(--text-14); }
+.panel dl { margin: 0; font-size: var(--text-14); }
+.panel dt { color: var(--n-600); margin-top: var(--space-3); }
+.panel dt:first-child { margin-top: 0; }
+.panel dd { margin: var(--space-1) 0 0; overflow-wrap: anywhere; }
+.panel p { margin: 0 0 var(--space-3); font-size: var(--text-14); overflow-wrap: anywhere; }
+.panel .letter p { white-space: pre-line; }
+.panel h4 { font-size: var(--text-14); font-weight: var(--w-semibold); margin: var(--space-4) 0 var(--space-1); }
+.panel h4:first-of-type { margin-top: 0; }
+.panel ul, .panel ol { margin: 0; padding-left: var(--space-5); font-size: var(--text-14); }
+.panel li { margin: var(--space-1) 0; overflow-wrap: anywhere; }
+
+@media (max-width: 640px) {
+  .wrap { padding: var(--space-6) var(--space-4) var(--space-7); }
+  .greet { font-size: var(--text-20); }
+  .needs { padding: var(--space-4); }
+  .needs li { grid-template-columns: 1fr; }
+  .needs .go { grid-column: 1; grid-row: 3; margin-top: var(--space-1); }
+  .pipeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4); }
+  .pipeline div { flex-direction: column; gap: 0; }
+  .pipeline dt { font-size: var(--text-12); }
+  .chips { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .chip { width: 100%; }
+  th.role, td.role, th.pay, td.pay { display: none; }
+  .co-role { display: block; margin-top: 2px; }
+  .panel { padding: var(--space-5) var(--space-4) var(--space-7); border-left: 0; }
+}
+@media print { .controls, .scrim, .panel { display: none !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#apps">Skip to applications</a>
+<main class="wrap" id="app" aria-labelledby="greet">
+  <header>
+    <h1 class="greet" id="greet">Your job search</h1>
+    <p class="summary" id="summary"></p>
+  </header>
+  <section class="needs" id="needs" aria-labelledby="needs-title" hidden>
+    <h2 id="needs-title"><span class="dot waiting" aria-hidden="true"></span>Needs you</h2>
+    <ul id="needs-list"></ul>
+  </section>
+  <dl class="pipeline" id="pipeline" aria-label="Pipeline"></dl>
+  <div class="controls" id="controls">
+    <div class="search">
+      <label class="sr-only" for="q">Search applications</label>
+      <input id="q" type="search" placeholder="Search company, role or site" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="chips" role="group" aria-label="Filter by status" id="chips"></div>
+  </div>
+  <p class="sr-only" id="announce" aria-live="polite"></p>
+  <div id="apps" tabindex="-1">
+    <table id="table">
+      <caption class="sr-only">Applications, newest first. Choose a company to see the details.</caption>
+      <thead><tr><th scope="col">Company</th><th scope="col" class="role">Role</th><th scope="col" class="pay">Pay</th><th scope="col">Status</th><th scope="col">Date</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="empty" id="empty" hidden></div>
+    <p class="more" id="more" hidden><button type="button" class="linkish" id="more-btn"></button></p>
+  </div>
+  <details class="skipped" id="skipped" hidden>
+    <summary id="skipped-summary"></summary>
+    <div id="skipped-body"></div>
+  </details>
+  <footer id="footer"></footer>
+  <noscript><p>Turn on JavaScript to see your applications. The data is in tracker.md.</p></noscript>
+</main>
+<div id="layer" hidden>
+  <div class="scrim" id="scrim"></div>
+  <aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="p-title" tabindex="-1"></aside>
+</div>
+<script type="application/json" id="jh-data">{{{ data }}}</script>
+<script>
+(function () {
+  "use strict";
+  var data = JSON.parse(document.getElementById("jh-data").textContent);
+  var rows = data.rows || [], skipped = data.skipped || [];
+  var STATUS = {
+    "SUBMITTED": { label: "Submitted", dot: "submitted" },
+    "WAITING ON USER": { label: "Needs you", dot: "waiting" },
+    "FILLED": { label: "Filled", dot: "open" },
+    "FOUND": { label: "Found", dot: "open" },
+    "SKIPPED": { label: "Skipped", dot: "skipped" }
+  };
+  var CHIPS = [
+    { id: "all", label: "All", test: function () { return true; } },
+    { id: "needs", label: "Needs you", test: function (r) { return r.status === "WAITING ON USER"; } },
+    { id: "sent", label: "Submitted", test: function (r) { return r.status === "SUBMITTED"; } },
+    { id: "open", label: "In progress", test: function (r) { return r.status === "FOUND" || r.status === "FILLED"; } }
+  ];
+  var PAGE = 200;
+  var state = { chip: "all", q: "", shown: PAGE, lastFocus: null };
+  var timer;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function el(tag, attrs, children) {
+    var n = document.createElement(tag);
+    if (attrs) for (var k in attrs) {
+      if (k === "text") n.textContent = attrs[k];
+      else if (k === "class") n.className = attrs[k];
+      else if (attrs[k] !== null && attrs[k] !== undefined && attrs[k] !== false) n.setAttribute(k, attrs[k]);
+    }
+    (children || []).forEach(function (c) { if (c) n.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+    return n;
+  }
+  function safeUrl(u) { return /^(https?:\/\/|mailto:)/i.test(u || "") ? u : ""; }
+  function plural(n, one, many) { return n + " " + (n === 1 ? one : many); }
+  function parseDate(s) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ""); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; }
+  var fmtShort = new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short" });
+  var fmtYear = new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short", year: "numeric" });
+  var fmtLong = new Intl.DateTimeFormat(undefined, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  var now = new Date();
+  function shortDate(s) { var d = parseDate(s); if (!d) return s || ""; return (d.getFullYear() === now.getFullYear() ? fmtShort : fmtYear).format(d); }
+  function dateEl(s) { return el("time", { datetime: s, text: shortDate(s) }); }
+  function statusEl(status) {
+    var s = STATUS[status] || { label: status || "Unknown", dot: "open" };
+    return el("span", { class: "status" }, [el("span", { class: "dot " + s.dot, "aria-hidden": "true" }), s.label]);
+  }
+
+  // ---- header
+  var first = (data.name || "").split(/\s+/)[0];
+  var h = now.getHours();
+  var part = h < 12 ? "morning" : h < 18 ? "afternoon" : "evening";
+  $("greet").textContent = "Good " + part + (first ? ", " + first : "") + ".";
+  var sent = rows.filter(function (r) { return r.status === "SUBMITTED"; }).length;
+  var waiting = rows.filter(function (r) { return r.status === "WAITING ON USER"; });
+  var sumText = fmtLong.format(now) + " · " + (rows.length ? plural(sent, "application", "applications") + " sent so far. " : "") +
+    (waiting.length ? waiting.length + (waiting.length === 1 ? " needs" : " need") + " you." : "Nothing needs you right now.");
+  $("summary").textContent = sumText;
+
+  // ---- needs you
+  if (waiting.length) {
+    var list = $("needs-list");
+    waiting.forEach(function (r) {
+      var go = el("span", { class: "go" });
+      go.appendChild(el("button", { type: "button" }, ["Details", el("span", { class: "sr-only", text: " for " + r.company })]));
+      go.firstChild.addEventListener("click", function (e) { openPanel(r, e.currentTarget); });
+      if (safeUrl(r.url)) { go.appendChild(document.createTextNode(" · ")); go.appendChild(el("a", { href: safeUrl(r.url), target: "_blank", rel: "noopener noreferrer" }, ["Open job", el("span", { class: "sr-only", text: " at " + r.company + " (opens in a new tab)" }), el("span", { "aria-hidden": "true", text: " ↗" })])); }
+      list.appendChild(el("li", null, [
+        el("span", { class: "who", text: r.company + " · " + r.role }),
+        el("span", { class: "what", text: r.notes || "Open the application to see what is needed." }),
+        go
+      ]));
+    });
+    $("needs").hidden = false;
+  }
+
+  // ---- pipeline
+  var skipCount = skipped.length + rows.filter(function (r) { return r.status === "SKIPPED"; }).length;
+  var filled = rows.filter(function (r) { return r.status !== "FOUND" && r.status !== "SKIPPED"; }).length;
+  [["found", rows.length + skipped.length], ["filled", filled], ["submitted", sent], ["skipped", skipCount]].forEach(function (p) {
+    $("pipeline").appendChild(el("div", null, [el("dt", { text: p[0] }), el("dd", { text: p[1].toLocaleString() })]));
+  });
+
+  // ---- chips
+  CHIPS.forEach(function (c) {
+    var n = rows.filter(c.test).length;
+    var b = el("button", { type: "button", class: "chip", "aria-pressed": String(c.id === state.chip) },
+      [c.label, el("span", { class: "num", text: n.toLocaleString() })]);
+    b.addEventListener("click", function () {
+      state.chip = c.id; state.shown = PAGE; state.q = $("q").value.trim(); // never use a stale search
+      clearTimeout(timer);
+      Array.prototype.forEach.call($("chips").children, function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      render();
+    });
+    $("chips").appendChild(b);
+  });
+
+  // ---- list
+  rows.forEach(function (r) {
+    r._hay = [r.company, (r.aliases || []).join(" "), r.role, r.site, r.pay, r.jobId, r.status].join(" ").toLowerCase();
+  });
+  var sorted = rows.slice().sort(function (a, b) { return (b.date || "").localeCompare(a.date || "") || (+b.num || 0) - (+a.num || 0); });
+  function current() {
+    var chip = CHIPS.filter(function (c) { return c.id === state.chip; })[0];
+    var words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+    return sorted.filter(function (r) {
+      return chip.test(r) && words.every(function (w) { return r._hay.indexOf(w) !== -1; });
+    });
+  }
+  function rowEl(r) {
+    var btn = el("button", { type: "button", class: "co" }, [r.company, el("span", { class: "co-role", text: r.role })]);
+    btn.addEventListener("click", function (e) { e.stopPropagation(); openPanel(r, btn); });
+    var tr = el("tr", null, [
+      el("td", null, [btn]),
+      el("td", { class: "role", text: r.role }),
+      el("td", { class: "pay", text: r.pay || "—" }),
+      el("td", null, [statusEl(r.status)]),
+      el("td", { class: "date" }, [dateEl(r.date)])
+    ]);
+    tr.addEventListener("click", function () { openPanel(r, btn); });
+    return tr;
+  }
+  function render() {
+    var list = current();
+    var body = $("rows"), frag = document.createDocumentFragment();
+    list.slice(0, state.shown).forEach(function (r) { frag.appendChild(rowEl(r)); });
+    body.textContent = "";
+    body.appendChild(frag);
+    var empty = $("empty");
+    empty.textContent = "";
+    if (!rows.length) {
+      empty.appendChild(el("strong", { text: "No applications yet." }));
+      empty.appendChild(document.createTextNode("Ask Claude to find you a job, for example “find me remote QA jobs”. They will show up here."));
+    } else if (!list.length) {
+      empty.appendChild(el("strong", { text: state.q ? "No applications match “" + state.q + "”." : "No applications with this status." }));
+      var clear = el("button", { type: "button", class: "linkish", text: "Show all applications" });
+      clear.addEventListener("click", function () { $("q").value = ""; state.q = ""; $("chips").firstChild.click(); });
+      empty.appendChild(clear);
+    }
+    empty.hidden = !!list.length;
+    $("table").hidden = !list.length;
+    var rest = list.length - state.shown;
+    $("more").hidden = rest <= 0;
+    if (rest > 0) $("more-btn").textContent = "Show " + Math.min(rest, PAGE * 5).toLocaleString() + " more (" + rest.toLocaleString() + " left)";
+    $("announce").textContent = plural(list.length, "application", "applications") + " shown.";
+  }
+  $("more-btn").addEventListener("click", function () { state.shown += PAGE * 5; render(); });
+  $("q").addEventListener("input", function (e) {
+    clearTimeout(timer);
+    timer = setTimeout(function () { state.q = e.target.value.trim(); state.shown = PAGE; render(); }, 80);
+  });
+  if (!rows.length) { $("controls").hidden = true; }
+  render();
+
+  // ---- skipped
+  if (skipped.length) {
+    var scams = skipped.filter(function (s) { return s.scam; });
+    var other = skipped.filter(function (s) { return !s.scam; });
+    $("skipped-summary").textContent = "Skipped jobs (" + skipped.length.toLocaleString() + ")" + (scams.length ? " · " + plural(scams.length, "scam", "scams") : "");
+    function group(title, items, isScam) {
+      if (!items.length) return;
+      $("skipped-body").appendChild(el("h3", { text: title + " (" + items.length.toLocaleString() + ")" }));
+      var ul = el("ul", { class: "skip-list" });
+      items.forEach(function (s) {
+        var li = el("li", null, [el("div", { class: "who", text: [s.company, s.role].filter(Boolean).join(" · ") || "Unnamed post" })]);
+        var why = el("div", { class: "why" });
+        if (isScam) why.appendChild(el("span", { class: "status" }, [el("span", { class: "dot scam", "aria-hidden": "true" }), "Scam"]));
+        if (s.reason) why.appendChild(document.createTextNode((isScam ? " · " : "") + s.reason));
+        li.appendChild(why);
+        if (s.flagText) li.appendChild(el("q", { text: s.flagText }));
+        li.appendChild(el("div", { class: "meta" }, [dateEl(s.date), s.site ? " · " + s.site : "", s.search ? " · " + s.search : ""]));
+        ul.appendChild(li);
+      });
+      $("skipped-body").appendChild(ul);
+    }
+    group("Scams and red flags", scams, true);
+    group("Not a fit", other, false);
+    $("skipped").hidden = false;
+  }
+
+  // ---- footer
+  var foot = "Built from " + (data.sources || ["tracker.md"]).join(", ") + (data.built ? " · " + data.built : "");
+  if (data.demo) foot = "All people, companies and jobs on this page are fictional. " + foot;
+  if (data.warnings && data.warnings.length) foot += " · " + plural(data.warnings.length, "line", "lines") + " in tracker.md could not be read cleanly";
+  $("footer").textContent = foot;
+
+  // ---- panel
+  function section(title, children) {
+    if (!children || !children.length) return null;
+    return el("section", null, [el("h3", { text: title })].concat(children));
+  }
+  function paragraphs(text) {
+    return (text || "").split(/\n\s*\n/).map(function (p) { return p.replace(/^#+\s*/, "").trim(); })
+      .filter(Boolean).map(function (p) { return el("p", { text: p }); });
+  }
+  function openPanel(r, opener) {
+    state.lastFocus = opener || document.activeElement;
+    var p = $("panel");
+    p.textContent = "";
+    var close = el("button", { type: "button", class: "close", "aria-label": "Close", text: "×" });
+    close.addEventListener("click", closePanel);
+    p.appendChild(el("div", { class: "panel-head" }, [el("h2", { id: "p-title", text: r.company }), close]));
+    p.appendChild(el("div", { class: "sub" }, [r.role, el("span", { class: "faint", "aria-hidden": "true", text: "·" }), statusEl(r.status)]));
+    var facts = [r.pay, r.site, r.date ? shortDate(r.date) : "", r.jobId ? "ID " + r.jobId : ""].filter(Boolean).join(" · ");
+    if (facts) p.appendChild(el("div", { class: "facts num", text: facts }));
+    if ((r.aliases || []).length) p.appendChild(el("div", { class: "facts", text: "Also posts as " + r.aliases.join(", ") }));
+    if (safeUrl(r.url)) p.appendChild(el("a", { class: "joblink", href: safeUrl(r.url), target: "_blank", rel: "noopener noreferrer" }, ["Open the job post", el("span", { class: "sr-only", text: " (opens in a new tab)" }), el("span", { "aria-hidden": "true", text: " ↗" })]));
+    if (r.status === "WAITING ON USER" && r.notes) p.appendChild(el("div", { class: "your-turn" }, [el("strong", { text: "Your turn: " }), r.notes]));
+    var answers = (r.answers || []).length ? [el("dl", null, [].concat.apply([], r.answers.map(function (a) { return [el("dt", { text: a.q }), el("dd", { text: a.a })]; })))] : null;
+    var learn = r.learn && r.learn.sections && r.learn.sections.length ? [].concat.apply([], r.learn.sections.map(function (s) {
+      var listEl = el("ul");
+      s.items.forEach(function (i) { listEl.appendChild(el("li", { text: i })); });
+      return [el("h4", { text: s.title }), listEl];
+    })) : null;
+    var parts = [
+      section("Answers", answers),
+      section("Cover letter", r.coverLetter ? [el("div", { class: "letter" }, paragraphs(r.coverLetter))] : null),
+      section("Skills to learn", learn),
+      section("Notes", r.notes && r.status !== "WAITING ON USER" ? [el("p", { text: r.notes })] : null)
+    ].filter(Boolean);
+    if (!parts.length) parts = [el("section", null, [el("p", { class: "muted", text: "Nothing saved for this application yet. Answers, the cover letter and the skills-to-learn notes appear here once Claude writes them." })])];
+    parts.forEach(function (x) { p.appendChild(x); });
+    var layer = $("layer");
+    layer.hidden = false;
+    document.body.style.overflow = "hidden";
+    requestAnimationFrame(function () { layer.classList.add("is-open"); });
+    p.scrollTop = 0;
+    close.focus();
+  }
+  function closePanel() {
+    var layer = $("layer");
+    layer.classList.remove("is-open");
+    document.body.style.overflow = "";
+    var dur = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--dur")) || 0;
+    setTimeout(function () { layer.hidden = true; }, dur);
+    if (state.lastFocus && document.contains(state.lastFocus)) state.lastFocus.focus();
+  }
+  $("scrim").addEventListener("click", closePanel);
+  document.addEventListener("keydown", function (e) {
+    if ($("layer").hidden) return;
+    if (e.key === "Escape") { e.preventDefault(); closePanel(); return; }
+    if (e.key === "Tab") {
+      var f = $("panel").querySelectorAll("a[href], button, [tabindex='0']");
+      if (!f.length) return;
+      var firstEl = f[0], lastEl = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === firstEl || document.activeElement === $("panel"))) { e.preventDefault(); lastEl.focus(); }
+      else if (!e.shiftKey && document.activeElement === lastEl) { e.preventDefault(); firstEl.focus(); }
+    }
+  });
+})();
+</script>
+</body>
+</html>

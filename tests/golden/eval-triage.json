@@ -1,0 +1,263 @@
+[
+ {
+  "id": "P01",
+  "verdict": "APPLY",
+  "codes": [],
+  "score": 90,
+  "tools_to_learn": [
+   "REST API"
+  ],
+  "reasons": [
+   "Fully remote, as you want",
+   "Wants 1 year; you have 2",
+   "Pay bottom (USD 7-9 / hour) is at or above your USD 5/hour minimum"
+  ]
+ },
+ {
+  "id": "P02",
+  "verdict": "APPLY",
+  "codes": [],
+  "score": 100,
+  "tools_to_learn": [],
+  "reasons": [
+   "Fully remote, as you want",
+   "Wants 1 year; you have 2",
+   "Pay bottom (PHP 35,000 per month) is at or above your PHP 30,000/month minimum"
+  ]
+ },
+ {
+  "id": "P03",
+  "verdict": "SKIP",
+  "codes": [
+   "onsite"
+  ],
+  "score": 86,
+  "tools_to_learn": [],
+  "reasons": [
+   "onsite work (the post also says remote): \"the title, this role is fully onsite. You will report to our Makati\""
+  ]
+ },
+ {
+  "id": "P04",
+  "verdict": "SKIP",
+  "codes": [
+   "years"
+  ],
+  "score": 70,
+  "tools_to_learn": [
+   "GitHub Actions"
+  ],
+  "reasons": [
+   "asks for 5+ years; you have 2: \"5+ years of hands-on experience in test automation\""
+  ]
+ },
+ {
+  "id": "P05",
+  "verdict": "SCAM",
+  "codes": [
+   "fee"
+  ],
+  "score": 80,
+  "tools_to_learn": [],
+  "reasons": [
+   "Asks you to pay (fee, deposit or equipment): \"each new hire pays a refundable training fee of PHP 1,500 via GCash to reserve\""
+  ]
+ },
+ {
+  "id": "P06",
+  "verdict": "SKIP",
+  "codes": [
+   "piece-rate"
+  ],
+  "score": 50,
+  "tools_to_learn": [],
+  "reasons": [
+   "paid per task with no base pay: \"tone. - Work whenever you want - Pay is per approved task: USD 0.40 for each approved\""
+  ]
+ },
+ {
+  "id": "P07",
+  "verdict": "SCAM",
+  "codes": [
+   "chat-app",
+   "social-post",
+   "no-company"
+  ],
+  "score": 50,
+  "tools_to_learn": [],
+  "reasons": [
+   "Contact moves to a chat app (Telegram, WhatsApp…): \"available. Interested applicants message our HR on Telegram: @hr_quickhire_ph and send your\"",
+   "Posted in a social media group: extra care: \"Facebook group\"",
+   "No company name given: \"(no company)\""
+  ]
+ },
+ {
+  "id": "P08",
+  "verdict": "SKIP",
+  "codes": [
+   "language"
+  ],
+  "score": 85,
+  "tools_to_learn": [],
+  "reasons": [
+   "post is written in German; your profile has no German at B2 or above: \"Fernwerk Software ist ein junges Team in Leipzig. Wir entwickeln eine App für di\""
+  ]
+ },
+ {
+  "id": "P09",
+  "verdict": "APPLY",
+  "codes": [],
+  "score": 96,
+  "tools_to_learn": [],
+  "reasons": [
+   "Fully remote, as you want",
+   "Wants 1 year; you have 2",
+   "Pay bottom (USD 6 - 8 per hour) is at or above your USD 5/hour minimum"
+  ]
+ },
+ {
+  "id": "P10",
+  "verdict": "SKIP",
+  "codes": [
+   "phone"
+  ],
+  "score": 58,
+  "tools_to_learn": [],
+  "reasons": [
+   "phone or voice work: \"for our US account. You will handle inbound calls from customers about billing and\""
+  ]
+ },
+ {
+  "id": "P11",
+  "verdict": "SKIP",
+  "codes": [
+   "pay"
+  ],
+  "score": 70,
+  "tools_to_learn": [],
+  "reasons": [
+   "pay USD 3 per hour is below your minimum (USD 5 per hour): \"USD 3 per hour\""
+  ]
+ },
+ {
+  "id": "P12",
+  "verdict": "SCAM",
+  "codes": [
+   "sensitive-data",
+   "too-good"
+  ],
+  "score": 62,
+  "tools_to_learn": [],
+  "reasons": [
+   "Asks for bank, ID or password details before an offer: \"the same day. To apply, email a copy of your passport and your bank account details to our onboarding team so\"",
+   "Too good to be true (no interview, guaranteed income…): \"for our international clients. No interview needed: we review applications\""
+  ]
+ },
+ {
+  "id": "P13",
+  "verdict": "SKIP",
+  "codes": [
+   "location"
+  ],
+  "score": 100,
+  "tools_to_learn": [],
+  "reasons": [
+   "only for people in United States: \"with Jira and Postman - Must be based in the United States and eligible to work in the US\""
+  ]
+ },
+ {
+  "id": "P14",
+  "verdict": "SCAM",
+  "codes": [
+   "dm-me",
+   "social-post",
+   "no-company",
+   "unrealistic-pay"
+  ],
+  "score": 57,
+  "tools_to_learn": [],
+  "reasons": [
+   "\"DM me\" style contact: \"needed. Work only 2 hours a day. DM me now to get started, only 10 slots\"",
+   "Posted in a social media group: extra care: \"Facebook group\"",
+   "No company name given: \"(no company)\"",
+   "Pay looks unrealistic for the work: \"$500 a day just typing from your ph\""
+  ]
+ },
+ {
+  "id": "P15",
+  "verdict": "SKIP",
+  "codes": [
+   "video"
+  ],
+  "score": 96,
+  "tools_to_learn": [],
+  "reasons": [
+   "asks for a long talking video: \"release checklists. To apply, record a 3-minute video introduction about yourself and\""
+  ]
+ },
+ {
+  "id": "P16",
+  "verdict": "APPLY",
+  "codes": [],
+  "score": 92,
+  "tools_to_learn": [
+   "GitHub Actions"
+  ],
+  "reasons": [
+   "Fully remote, as you want",
+   "Wants 2 years; you have 2",
+   "Pay bottom (PHP 40,000 - 50,000 per month) is at or above your PHP 30,000/month minimum"
+  ]
+ },
+ {
+  "id": "P17",
+  "verdict": "SKIP",
+  "codes": [
+   "blocked-word"
+  ],
+  "score": 85,
+  "tools_to_learn": [],
+  "reasons": [
+   "blocked word \"crypto trading\": \"Exchange is a platform for crypto trading and digital wallets. You will\""
+  ]
+ },
+ {
+  "id": "P18",
+  "verdict": "SKIP",
+  "codes": [
+   "onsite"
+  ],
+  "score": 87,
+  "tools_to_learn": [],
+  "reasons": [
+   "hybrid work: \"QA Tester Taguig (Hybrid) PHP 35,000 - 42,000 /\""
+  ]
+ },
+ {
+  "id": "P19",
+  "verdict": "APPLY",
+  "codes": [],
+  "score": 58,
+  "tools_to_learn": [
+   "Zapier",
+   "Airtable"
+  ],
+  "reasons": [
+   "Fully remote, as you want",
+   "Asks for Google Sheets; you have it",
+   "Title matches one of your target roles"
+  ]
+ },
+ {
+  "id": "P20",
+  "verdict": "SCAM",
+  "codes": [
+   "money-mule"
+  ],
+  "score": 62,
+  "tools_to_learn": [],
+  "reasons": [
+   "Cheque cashing, reshipping, gift cards or crypto pay: \"home-based assistants. Your job: receive packages at your home address, check the\""
+  ]
+ }
+]
