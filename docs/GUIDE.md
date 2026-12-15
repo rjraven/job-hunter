@@ -114,6 +114,8 @@ Everything stays in your own folder, as plain files you can read and edit:
 | `applications/<company>-<role>/` | Cover letter, answers, interview prep sheet |
 | `dashboard.html` | The visual tracker |
 
+You start fresh. These files are made in your folder the first time you use job-hunter, starting with onboarding. The `demo/` folder in this repo belongs to Kai Navarro, a fictional person; it is only a showcase, and job-hunter never reads it.
+
 ## What Claude never does
 
 - Submit without your yes. One yes can cover a batch when it names every job.

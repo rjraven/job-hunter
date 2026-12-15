@@ -77,8 +77,6 @@ def problems(p: Profile) -> list[str]:
     out = []
     if not p.name.strip():
         out.append("Name is empty")
-    if not p.contact.get("email"):
-        out.append("Email is empty")
     if not (p.experience or p.projects):
         out.append("Add at least one Experience or Projects entry")
     text = "\n".join([p.summary] + [b for e in p.experience for b in e["bullets"]] +
@@ -110,6 +108,8 @@ def main(argv: list[str] | None = None) -> int:
     except FileNotFoundError as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
+    if not p.contact.get("email"):
+        print("note: profile.md has no email, so the resume has none. Add one before you send it.", file=sys.stderr)
     issues = problems(p)
     if issues:
         print("Fix profile.md first:\n- " + "\n- ".join(issues), file=sys.stderr)

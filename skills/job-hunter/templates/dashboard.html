@@ -383,7 +383,7 @@ footer { margin-top: var(--space-7); font-size: var(--text-12); color: var(--n-5
 
   // ---- footer
   var foot = "Built from " + (data.sources || ["tracker.md"]).join(", ") + (data.built ? " · " + data.built : "");
-  if (data.demo) foot = "All people, companies and jobs on this page are fictional. " + foot;
+  if (data.demo) foot = (data.demoNote || "All people, companies and jobs on this page are fictional.") + " " + foot;
   if (data.warnings && data.warnings.length) foot += " · " + plural(data.warnings.length, "line", "lines") + " in tracker.md could not be read cleanly";
   $("footer").textContent = foot;
 

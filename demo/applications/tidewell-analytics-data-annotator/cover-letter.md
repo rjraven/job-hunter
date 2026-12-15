@@ -1,9 +1,9 @@
 Hi Tidewell team,
 
-Labelling retail and logistics data is careful, quiet work, and that's what I'm good at. In QA I spend my days following written rules exactly, and flagging the cases the rules don't cover.
+Labelling data is careful, quiet work, and it's what I already do: in my current contract I rate and label AI chatbot answers against detailed guidelines.
 
-I've written 210 test cases from product guidelines, and my bug-report template cut reopened bugs from 1 in 4 to 1 in 10. I track everything in Google Sheets.
+I also build small tools that clean data. One of them takes a messy customer list and flags every row a person should check, instead of guessing.
 
-I can start one week after an offer.
+I can start right away.
 
-Mika
+Kai

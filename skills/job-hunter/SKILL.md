@@ -282,7 +282,7 @@ Do you want me to submit these 3 applications: Lumen Ridge (QA Tester), Tidewell
 ```
 **Your turn (2 tabs are open for you):**
 1. Tab "Saltmarsh Studio · Apply": tick "I'm not a robot", then press Submit.
-2. Tab "Marigold Health · Greenhouse": paste the 8-character code Greenhouse emailed to mika.santos@example.com.
+2. Tab "Marigold Health · Greenhouse": paste the 8-character code Greenhouse emailed you.
 Say "done" when you finish one, and I'll check it and update the tracker.
 Both rows are marked WAITING ON USER.
 ```

@@ -1,7 +1,8 @@
 # Job tracker
 
 <!--
-FICTIONAL DEMO DATA. All companies, jobs and links are made up (example.com).
+FICTIONAL DEMO DATA. Kai Navarro is invented. Every company, job, link and
+application here is fictional (example.com). No real application was sent.
 One row per application. A skip row (# starts with S) lists every job rejected in one
 search batch, one per line (separated by <br>), as: Company / Role / reason.
 Scam reasons start with "SCAM:" and quote the matching text.
@@ -10,7 +11,7 @@ Status: FOUND, FILLED, SUBMITTED, WAITING ON USER, SKIPPED.
 
 | # | Date | Site | Job ID / URL | Company (aliases) | Role | Pay | Status | Notes | Answers |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | 2026-12-01 | Workable | [LR-4471](https://jobs.example.com/lumen-ridge/qa-4471) | Lumen Ridge (aka Ridge Talent Partners) | QA Tester (Manual + API) | USD 7–9/h | SUBMITTED | Asked for USD 7/h, the bottom of their range. | applications/lumen-ridge-qa-tester/ |
+| 1 | 2026-12-01 | Workable | [LR-4471](https://jobs.example.com/lumen-ridge/qa-4471) | Lumen Ridge (aka Ridge Talent Partners) | QA Tester (Manual + API) | USD 7–9/h | SUBMITTED | Asked for the bottom of their posted range. | applications/lumen-ridge-qa-tester/ |
 | 2 | 2026-12-02 | JobStreet | https://careers.example.com/tidewell/data-annotator | Tidewell Analytics | Data Annotator (English) | PHP 35,000/mo | SUBMITTED |  | applications/tidewell-analytics-data-annotator/ |
 | 3 | 2026-12-03 | Kalibrr | [GW-1180](https://jobs.example.com/glasswing/test-automation) | Glasswing Logistics | Test Automation Engineer | PHP 40–50k/mo | SUBMITTED |  | applications/glasswing-logistics-test-automation-engineer/ |
 | 4 | 2026-12-04 | Ashby | https://jobs.example.com/saltmarsh/junior-qa | Saltmarsh Studio | Junior QA Tester (Web) | USD 6–8/h | SUBMITTED |  |  |

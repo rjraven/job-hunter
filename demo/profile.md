@@ -1,109 +1,111 @@
 # Profile
 
-<!-- FICTIONAL DEMO PERSON. Mika Santos does not exist. All links use example.com. -->
+<!--
+FICTIONAL DEMO PERSON. Kai Navarro is invented. Every person, company, school, job,
+link and application in this demo is fictional. Links use the reserved example.com domain.
+-->
 
 ## Contact
-- Name: Mika Santos (fictional)
-- Headline: QA Tester · Manual, API and automation testing
-- Email: mika.santos@example.com
-- Phone: +63 900 000 0000
+- Name: Kai Navarro
+- Headline: QA & AI Automation Tester
+- Email: kai.navarro@example.com
+- Phone:
 - Location: Cebu City, Philippines
 - Time zone: Asia/Manila (UTC+8)
 - Work authorization: Philippine citizen; can work as a contractor for foreign companies
-- Links: https://github.example.com/mika-santos, https://mika-santos.example.com
-- Photo: photo.svg
+- Links: https://example.com/kai-navarro, https://example.com/kai-navarro/github
 
 ## Summary
-QA tester with 2 years of manual and API testing for web and mobile apps. I write bug reports developers can act on in one read, and small Playwright and Python suites that catch the same bug twice. Calm under release-day pressure.
+QA tester who builds small automation tools with AI-assisted coding: I plan the tests, run them, find what's broken, direct the fix and re-test. Three projects, each with automated tests and written bug reports.
 
 ## Target
-- Roles: QA Tester, QA Analyst, Test Automation Engineer, Data Annotator, Automation Specialist
-- Categories: QA, Data, Automation
+- Roles: QA Tester, AI Automation Specialist, Data Annotator, AI Response Evaluator, Junior Test Engineer
+- Categories: QA, AI automation, AI training, Data
 - Work type: full-time, contract
 - Remote: remote only
 - Onsite radius km:
-- Total years of experience: 2
+- Total years of experience: 1
 - Minimum fit score: 50
 
 ## Salary
 | Currency | Minimum | Ask | Period |
 |---|---|---|---|
 | PHP | 30000 | 35000 | month |
-| USD | 5 | 7 | hour |
+| USD | 5 | 6 | hour |
 
 - Rule: when a post shows a range and its bottom is at or above my minimum, ask for the bottom of the range.
 
 ## Hard filters
 - No phone or voice work: yes
 - No night shifts: no
-- No long talking videos: yes
-- Salary needed (no piece-rate only): yes
-- Max years required:
-- Blocked words: commission only, cold calling, crypto trading
+- No long talking videos: no
+- Salary needed (no piece-rate only): no
+- Max years required: 3
+- Blocked words:
 
 ## Skills
 | Skill | Years | Level | Also called |
 |---|---|---|---|
-| Manual testing | 2 | intermediate | test cases, exploratory testing |
-| Postman | 2 | intermediate | API testing |
-| Jira | 2 | intermediate | |
-| Python | 2 | intermediate | |
-| Playwright | 1 | beginner | |
-| SQL | 1 | beginner | MySQL |
-| Excel | 3 | advanced | Microsoft Excel |
-| Google Sheets | 3 | advanced | |
-| Git | 2 | intermediate | GitHub |
+| Manual testing | 1 | good | regression testing, test cases |
+| Bug reports | 1 | good | bug logs |
+| Python | 1 | basic | |
+| JavaScript | 1 | basic | JS |
+| SQL | 0.5 | basic | |
+| Git | 1 | basic | GitHub |
+| n8n | 0.5 | basic | |
+| REST API | 0.5 | basic | webhooks |
+| Prompt engineering | 1 | good | LLM |
+| Google Workspace | 2 | good | Google Sheets |
+| Microsoft Office | 2 | good | Excel |
 
 ## Languages
 | Language | Level |
 |---|---|
-| English | C1 |
+| English | professional, written |
 | Filipino | native |
 | Cebuano | native |
 
 ## Experience
-### QA Tester (contract) | Example Clinic Software | Mar 2025 – Present | Remote
-- Tested 3 releases a month for a clinic booking web app; wrote 210 test cases in TestRail.
-- Found 64 bugs in 2025, 11 of them before they reached a release.
-- Built a 40-test Playwright smoke suite in Python that runs on every pull request.
+### AI Response Rater (contract, remote) | Northwind Data Labs | Oct 2026 – Present |
+- Rate and label AI chatbot answers against detailed guidelines; flag unclear cases with examples.
 
-### QA Intern | Example Payments Startup | Jun 2024 – Aug 2024 | Cebu City
-- Tested the checkout API with Postman: 120 requests in 9 collections.
-- Wrote the team's first bug-report template; reopen rate fell from 1 in 4 bugs to 1 in 10.
+### IT Support Intern | Bayhill Medical Center | Jun 2024 – Mar 2025 | Cebu City
+- Fixed computers and printers, installed updates and wrote short how-to guides for the front desk.
+- Logged every issue in a shared sheet with steps to reproduce and the fix.
+
+### Freelance Virtual Assistant (remote) | Self-employed | 2023 – 2024 |
+- Cleaned customer spreadsheets and tested small websites for clients before launch.
 
 ## Projects
-### Contact list cleaner
-- Link: https://github.example.com/mika-santos/contact-cleaner
-- Summary: Turns messy customer lists into one clean format and flags rows a person should check.
-- Numbers: 81 shared test cases; 10,000 rows in about 4 seconds.
-- Tools: Python, pytest
+### Contact List Cleaner
+- Link: https://example.com/kai-navarro/contact-cleaner
+- Summary: Cleans messy customer lists into one format and flags the rows a person should check.
+- Numbers: 140 automated tests; 5,000 rows went from 41 s to 3 s after a speed fix.
+- Tools: Python, GitHub Actions
 
-### API smoke tests
-- Link: https://github.example.com/mika-santos/api-smoke
-- Summary: Postman and Python checks for a public weather API, run every night.
-- Numbers: 35 checks; caught 2 real schema changes in 3 months.
-- Tools: Postman, Python, GitHub Actions
+### Clinic FAQ Chatbot
+- Link: https://example.com/kai-navarro/clinic-faq-bot
+- Summary: Answers only from a clinic's own FAQ and hands anything else to a person.
+- Numbers: 64 automated tests; 25-question eval at 96% (24/25).
+- Tools: JavaScript, Node.js, Playwright
 
-### Bug report kit
-- Link: https://mika-santos.example.com/bug-kit
-- Summary: A one-page template and checklist for bug reports that developers can act on.
-- Numbers: Used by 2 teams; reopened bugs fell from 25% to 10%.
-- Tools: Notion
+### Website Lead Sorter
+- Link: https://example.com/kai-navarro/lead-sorter
+- Summary: An n8n workflow that sorts website leads with AI, saves them to Google Sheets and alerts the owner on urgent ones.
+- Numbers: 18 automated checks; spam never triggers an alert.
+- Tools: n8n, JavaScript, Google Sheets
 
 ## Education
-- BS Information Technology, Example State University, 2024, cum laude
+- BS Information Technology, Example State University, 2025
 
 ## Certificates
-- ISTQB Certified Tester Foundation Level (CTFL), 2025
+- Typing: 55 WPM, 99% accuracy
 
 ## Equipment and internet
-- Laptop: Windows 11, 16 GB RAM
-- Internet: 100 Mbps fiber (speed test 2026-12-01), mobile data backup
-- Noise-cancelling headset, 1080p webcam
+- Windows laptop, fiber internet with mobile data backup
 
 ## Availability
-- Full-time, 40 hours a week; can overlap 4 hours with US or EU mornings
-- Can start 1 week after an offer
+- Available immediately; any shift
 
 ## Permissions
 - Sign in with Google allowed: no
@@ -111,12 +113,12 @@ QA tester with 2 years of manual and API testing for web and mobile apps. I writ
 - Upload ID documents: ask every time
 
 ## Tone rules
-- Warm and direct. No exclamation marks.
-- Always mention one real number.
+- Warm and direct. Short sentences.
+- Always mention one real number from a project.
 
 ## Saved answers
 ### Notice period
-I can start one week after an offer.
+I can start right away.
 
-### Equipment and internet
-Windows 11 laptop with 16 GB RAM, 100 Mbps fiber (tested 1 December 2026) and a mobile-data backup.
+### How I work with AI
+I build with AI-assisted coding. I decide what to build, plan the tests, run and check every result, find what's broken, direct the fix and re-test until it works.

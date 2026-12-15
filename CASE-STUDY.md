@@ -100,7 +100,7 @@ Each one now has a test case.
 
 | Measure | Result |
 |---|---|
-| Automated tests | 128 passed |
+| Automated tests | 130 passed |
 | Evals: job posts | 18/20 before the pay fix → 20/20 after |
 | Evals: duplicate checks / form checklists | 5/5 / 6/6 |
 | axe-core, 24 runs | 0 serious or critical |

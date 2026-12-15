@@ -1,10 +1,10 @@
 Hi Lumen Ridge team,
 
-I read that your release notes are written for nurses, not engineers. That's the kind of care I like to test for: not just "does it work" but "does it make sense to the person at the front desk".
+I read that your release notes are written for nurses, not engineers. That's the kind of care I like to test for: not just "does it work" but "does it make sense to the person at the front desk". I spent nine months as IT support at a medical center, so I've seen that front desk up close.
 
-For the last year I've tested a clinic booking app three times a month. I wrote 210 test cases, found 64 bugs, and built a 40-test Playwright smoke suite that runs on every pull request. I test APIs in Postman every day and keep my Jira bugs short enough to act on in one read.
+I test my own projects the same way. On a contact-list cleaner I built, every test passed, but 5,000 rows took 41 seconds. I found why and got it down to 3 seconds with the same output.
 
-I'm in Cebu (UTC+8) and can start one week after an offer.
+I haven't used Postman at work yet; my chatbot's automated tests check its API routes, so I know what to look for. I'm in Cebu (UTC+8), can work any shift, and can start right away.
 
 Thanks for reading,
-Mika
+Kai

@@ -51,7 +51,7 @@ def demo_dash(tmp_path_factory):
 
 def test_demo_dashboard_flow(browser, demo_dash):
     page, errors = open_page(browser, file_url(demo_dash))
-    assert page.locator("#greet").inner_text().endswith("Mika.")
+    assert page.locator("#greet").inner_text().endswith("Kai.")
     assert page.locator("#needs-list li").count() == 3
     assert page.locator("#rows tr").count() == 14
     page.fill("#q", "tidewell")
@@ -67,7 +67,7 @@ def test_demo_dashboard_flow(browser, demo_dash):
     dialog = page.get_by_role("dialog")
     assert dialog.is_visible()
     assert dialog.get_by_role("heading", name="Lumen Ridge").is_visible()
-    assert "USD 7 per hour" in dialog.inner_text()
+    assert "bottom of your posted range" in dialog.inner_text()
     assert "Skills to learn" in dialog.inner_text()
     assert "Interview prep" in dialog.inner_text() and "My matching facts" in dialog.inner_text()
     assert page.evaluate("document.activeElement.getAttribute('aria-label')") == "Close"

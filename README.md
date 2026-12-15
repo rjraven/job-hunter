@@ -9,7 +9,7 @@ A Claude skill and plugin that **finds jobs that fit you, skips the scams, fills
 
 **New here? Read the [simple guide](docs/GUIDE.md).**
 
-**Live demo: [rjraven.github.io/job-hunter](https://rjraven.github.io/job-hunter/)**. Click through the tracker dashboard of Mika Santos, a fictional job seeker two weeks into her search.
+**Live demo: [rjraven.github.io/job-hunter](https://rjraven.github.io/job-hunter/)**. Click through the tracker dashboard of Kai Navarro, a fictional job seeker two weeks into a search.
 
 ![The tracker dashboard: a "Needs you" strip, quiet pipeline numbers and the list of applications](docs/images/dashboard.png)
 
@@ -97,7 +97,7 @@ The dashboard, resume and portfolio are single, self-contained HTML files: no fr
 skills/job-hunter/     the skill: SKILL.md, references/, scripts/, templates/, evals/
 skills/hunt … resume/  the five slash commands
 tests/                 unit, golden-file, speed and real-browser tests (cases.json is shared)
-demo/                  the fictional demo person's files
+demo/                  the fictional demo person's files (a showcase only; your own files start empty)
 site/                  the demo site (built by CI into GitHub Pages)
 design/                DESIGN.md
 docs/                  GUIDE.md (how to use it), design-qa.md, images
@@ -110,7 +110,7 @@ Run `run-tests.bat` on Windows (the evals print `TOTAL: 31/31`), or `python -m p
 
 | Check | Result (run on 2026-12-15) |
 |---|---|
-| Automated tests (pytest) | 128 passed |
+| Automated tests (pytest) | 130 passed |
 | Evals: 20 fictional job posts (APPLY / SKIP with reason / SCAM with flags) | 20/20 |
 | Evals: tracker duplicate cases (aliases, reposts, same job ID) | 5/5 |
 | Evals: form-filling scenario checklists (including a bulk batch) | 6/6 complete |

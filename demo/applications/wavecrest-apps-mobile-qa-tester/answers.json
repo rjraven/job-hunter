@@ -1,5 +1,4 @@
 {
-  "Expected hourly rate": "USD 6 per hour",
-  "Devices you can test on": "Android 14 phone (Samsung) and an iPad (iPadOS 18).",
-  "Years of mobile testing": "1"
+  "Devices you can test on": "A Windows laptop and an Android phone.",
+  "Mobile testing experience": "Not on a mobile team yet. I test my own web projects on phone-size screens."
 }

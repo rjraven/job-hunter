@@ -66,7 +66,7 @@ def read_answers(folder: Path, base: Path) -> tuple[list[dict], str, str]:
     return answers, letter, prep
 
 
-def build_data(folder: Path, demo: bool = False) -> dict:
+def build_data(folder: Path, demo: bool = False, demo_note: str = "") -> dict:
     tracker = load_tracker(folder / "tracker.md")
     learn = parse_learn(read_text(folder / "learn.md")) if (folder / "learn.md").exists() else {}
     name = ""
@@ -94,11 +94,12 @@ def build_data(folder: Path, demo: bool = False) -> dict:
         })
     sources = [n for n in ("tracker.md", "learn.md", "profile.md") if (folder / n).exists()]
     return {"name": name, "rows": rows, "skipped": skipped, "warnings": tracker.warnings, "demo": demo,
+            "demoNote": demo_note,
             "sources": sources or ["tracker.md"], "built": dt.datetime.now().strftime("%d %b %Y, %H:%M")}
 
 
-def build(folder: Path, out: Path, demo: bool = False, title: str = "Job search dashboard") -> dict:
-    data = build_data(folder, demo)
+def build(folder: Path, out: Path, demo: bool = False, title: str = "Job search dashboard", demo_note: str = "") -> dict:
+    data = build_data(folder, demo, demo_note)
     page = inline_tokens(read_text(TEMPLATES / "dashboard.html"))
     html_out = render(page, {"title": title, "data": json_for_script(data)})
     write_text(out, html_out)
@@ -113,10 +114,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--open", action="store_true", help="open it in the default browser")
     p.add_argument("--demo", action="store_true", help="mark the page as fictional demo data")
     p.add_argument("--title", default="Job search dashboard")
+    p.add_argument("--demo-note", default="", help="the line that says what in the demo is fictional")
     args = p.parse_args(argv)
     folder = Path(args.dir)
     out = Path(args.out) if args.out else folder / "dashboard.html"
-    data = build(folder, out, args.demo, args.title)
+    data = build(folder, out, args.demo, args.title, args.demo_note)
     waiting = sum(1 for r in data["rows"] if r["status"] == "WAITING ON USER")
     print(f"Built {out} ({len(data['rows'])} applications, {len(data['skipped'])} skipped jobs, {waiting} need you)")
     for w in data["warnings"]:

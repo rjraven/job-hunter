@@ -88,7 +88,7 @@ With `prefers-reduced-motion: reduce`, every duration becomes 0.
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
-│ Good morning, Mika.                                   28/600 │
+│ Good morning, Kai.                                   28/600 │
 │ Tuesday, 15 December 2026 · 14 sent so far. 2 need you.  16  │
 │                                                              │
 │ ┌ Needs you ───────────────────────────────────────────────┐ │
@@ -131,7 +131,7 @@ Row click → side panel (right, 440 px; full screen on phones):
 
 ```
 ┌────────────────────────────────────┐   A4 or Letter, one page
-│ Mika Santos                  20 pt │   one column, real text
+│ Kai Navarro                  20 pt │   one column, real text
 │ QA Tester · Manual and API testing │   standard section names
 │ email · phone · city · links       │
 │                                    │
@@ -151,7 +151,7 @@ Photo variant: a 30 mm square photo (6 px radius) to the left of the name block.
 
 ```
 ┌──────────────────────────────────────────────┐
-│ Mika Santos                            40    │
+│ Kai Navarro                            40    │
 │ QA Tester · Manual and API testing     20    │
 │                                              │
 │ Contact cleaner ↗           Job tracker ↗    │  2 columns ≥ 720 px,

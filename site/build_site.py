@@ -43,7 +43,7 @@ def main(argv: list[str] | None = None) -> int:
     run("resume_build.py", "--profile", str(demo / "profile.md"), "--out", str(out / "resume.pdf"),
         *(["--html-only"] if args.no_pdf else []))
     run("portfolio_build.py", "--profile", str(demo / "profile.md"), "--out", str(out / "portfolio.html"),
-        "--note", "Mika Santos is a fictional person. This page shows what job-hunter builds.")
+        "--note", "Kai Navarro is a fictional person. This page shows what job-hunter builds.")
     page = inline_tokens(read_text(ROOT / "site" / "index.html"))
     write_text(out / "index.html", render(page, {"repo_url": REPO, "eval_score": args.eval_score,
                                                  "test_count": args.tests or "100+"}))

@@ -1,42 +1,41 @@
 # Skills to learn
 
-<!-- FICTIONAL DEMO DATA. One section per application. -->
+<!-- FICTIONAL DEMO DATA: Kai Navarro and every company here are invented. -->
 
 ## #1 · Lumen Ridge · QA Tester (Manual + API)
 - Job: https://jobs.example.com/lumen-ridge/qa-4471
 - Date: 2026-12-01
 
 ### Tools to learn
-- Nothing new: the post asks for Postman and Jira, and you use both.
+- Postman: sends test requests to an API and checks the answers. Start: its "first request" tutorial (about 1 hour).
+- Jira: where most teams log bugs. Start: log 3 of my real project bugs in a free Jira board.
 
 ### Likely interview questions
-1. Walk us through the last bug you found that a developer couldn't reproduce.
-2. How do you test an API endpoint that has no documentation yet?
-3. Our release is Friday and you find a bug on Thursday night. What do you do?
-4. How do you decide which test cases to run when there's no time for all of them?
+1. Walk us through a bug the tests didn't catch.
+2. How do you test an API with no documentation yet?
+3. A bug the night before a release: what do you do?
+4. How do you choose which tests to run when there's no time for all of them?
 5. What makes a bug report good?
 
 ### My 3-sentence story
-At Example Clinic Software, bugs in the booking calendar kept coming back after fixes. I added a 40-test Playwright smoke suite that runs on every pull request. In three months, the same calendar bug never reached a release again.
+Every test on my contact cleaner passed, but 5,000 rows took 41 seconds. I profiled it and found the slow search loop. After the fix it took 3 seconds with identical output.
 
 ### Company facts
-- They ship every Friday, and their release notes are written for nurses, not engineers (from the post).
-- Their product schedules appointments for small clinics.
+- They ship every Friday, and their release notes are written for nurses (from the post).
 
 ## #2 · Tidewell Analytics · Data Annotator (English)
 - Job: https://careers.example.com/tidewell/data-annotator
 - Date: 2026-12-02
 
 ### Tools to learn
-- Label Studio: an open-source labelling tool many annotation teams use. Start: label 20 sample texts in its online demo (about 1 hour).
+- Label Studio: an open-source labelling tool. Start: label 20 sample texts in its online demo (about 1 hour).
 
 ### Likely interview questions
-1. How do you stay consistent when the guidelines don't cover a case?
-2. How fast can you label without losing accuracy?
-3. Tell us about a time you found a mistake in someone else's data.
+1. What do you do when the guidelines don't cover a case?
+2. How do you stay accurate on long, repetitive batches?
 
 ### My 3-sentence story
-My bug-report template turned vague reports into clear ones. I wrote down what every report must contain and checked new reports against it. Reopened bugs fell from 1 in 4 to 1 in 10.
+In my contact cleaner, a town name can exist in two provinces. Guessing could send a delivery to the wrong island. So the tool flags it with both options for a person to decide.
 
 ### Company facts
 - They label retail and logistics data for machine-learning teams (from the post).
@@ -46,15 +45,14 @@ My bug-report template turned vague reports into clear ones. I wrote down what e
 - Date: 2026-12-03
 
 ### Tools to learn
-- GitHub Actions: runs tests on every push. Start: add a workflow that runs pytest on a small repo (about 1 hour).
+- Writing Playwright tests by hand: rewrite one AI-written test myself (about 1 hour).
 
 ### Likely interview questions
-1. How do you keep a Playwright suite from becoming flaky?
+1. How do you keep browser tests from being flaky?
 2. Which tests would you automate first for a delivery-tracking app?
-3. How do you explain a failing test to a non-technical teammate?
 
 ### My 3-sentence story
-Our smoke tests failed randomly about once a week. I replaced fixed waits with Playwright's auto-waiting checks and gave each test its own test data. Random failures stopped in the next month.
+In my chatbot, the code set the error box to hidden, but it was still on screen. My browser test checks what's really visible, so it caught it. One CSS rule fixed it on every page.
 
 ### Company facts
 - They track 20,000 deliveries a day across Southeast Asia (from the post).
@@ -64,14 +62,14 @@ Our smoke tests failed randomly about once a week. I replaced fixed waits with P
 - Date: 2026-12-05
 
 ### Tools to learn
-- TestRail reports: build a weekly test-run report. Start: the "Reports" tab in a free trial (about 1 hour).
+- A test management tool (TestRail or similar): write my contact cleaner's test scenarios into a free trial.
 
 ### Likely interview questions
-1. How do you test a feature that handles patient data?
+1. How would you test a feature that handles patient data?
 2. What do you check before you sign off a release?
 
 ### My 3-sentence story
-Clinic staff reported double bookings only on Mondays. I compared the logs and found the bug only happened when two people booked in the same minute. I wrote a test for it, and the fix shipped that week.
+My clinic chatbot must never make up an answer, so I wrote a 25-question eval. The first prompt scored 24 out of 25; a stricter version looked better but scored 22. The eval stopped a regression, so I kept the first.
 
 ### Company facts
 - Check their website before the interview: the post gave few details.
@@ -81,15 +79,14 @@ Clinic staff reported double bookings only on Mondays. I compared the logs and f
 - Date: 2026-12-08
 
 ### Tools to learn
-- dbt tests: checks that run on database tables. Start: the dbt "jaffle shop" tutorial (about 2 hours).
-- Looker Studio: dashboards from Google Sheets. Start: build one chart from a sheet you already have.
+- SQL beyond the basics (GROUP BY, JOIN): the free SQLBolt lessons 1–6 (about 2 hours).
 
 ### Likely interview questions
 1. How would you find duplicate customers in a table with no clean IDs?
-2. What SQL would you write to count rows with missing values per column?
+2. How do you decide when to fix data automatically and when to flag it?
 
 ### My 3-sentence story
-A 10,000-row customer list had the same people typed in different ways. I built a cleaner with 81 shared test cases that merges real duplicates and flags unclear ones. It cleans the list in about 4 seconds.
+My first duplicate rule merged rows with the same phone number, so a husband and wife who share a number became one customer. Now a shared number only merges if the names fit, otherwise both are flagged. A test guards it.
 
 ### Company facts
 - They expect a skills test after the first screen (from their email).
@@ -99,8 +96,8 @@ A 10,000-row customer list had the same people typed in different ways. I built 
 - Date: 2026-12-14
 
 ### Tools to learn
-- Nothing new for this post.
+- Nothing new in this post.
 
 ### Likely interview questions
 1. How do you test a money transfer feature?
-2. What would you do if a developer says your bug "works on my machine"?
+2. A developer says your bug "works on my machine". What do you do?
