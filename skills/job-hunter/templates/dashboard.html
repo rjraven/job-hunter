@@ -396,6 +396,22 @@ footer { margin-top: var(--space-7); font-size: var(--text-12); color: var(--n-5
     return (text || "").split(/\n\s*\n/).map(function (p) { return p.replace(/^#+\s*/, "").trim(); })
       .filter(Boolean).map(function (p) { return el("p", { text: p }); });
   }
+  // a very small markdown reader for the prep sheet: headings, lists and paragraphs, always as text
+  function markdownLite(md) {
+    var out = [], list = null;
+    md.split(/\n/).forEach(function (line) {
+      var m;
+      if (/^#\s/.test(line)) { list = null; return; }               // the sheet's own title: already shown
+      if ((m = /^#{2,4}\s+(.*)$/.exec(line))) { list = null; out.push(el("h4", { text: m[1] })); return; }
+      if ((m = /^\s*(?:[-*]|\d+[.)])\s+(.*)$/.exec(line))) {
+        if (!list) { list = el("ul"); out.push(list); }
+        list.appendChild(el("li", { text: m[1] })); return;
+      }
+      if (!line.trim()) { list = null; return; }
+      list = null; out.push(el("p", { text: line.trim() }));
+    });
+    return out;
+  }
   function openPanel(r, opener) {
     state.lastFocus = opener || document.activeElement;
     var p = $("panel");
@@ -419,6 +435,7 @@ footer { margin-top: var(--space-7); font-size: var(--text-12); color: var(--n-5
       section("Answers", answers),
       section("Cover letter", r.coverLetter ? [el("div", { class: "letter" }, paragraphs(r.coverLetter))] : null),
       section("Skills to learn", learn),
+      section("Interview prep", r.prep ? markdownLite(r.prep) : null),
       section("Notes", r.notes && r.status !== "WAITING ON USER" ? [el("p", { text: r.notes })] : null)
     ].filter(Boolean);
     if (!parts.length) parts = [el("section", null, [el("p", { class: "muted", text: "Nothing saved for this application yet. Answers, the cover letter and the skills-to-learn notes appear here once Claude writes them." })])];

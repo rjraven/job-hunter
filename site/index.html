@@ -90,7 +90,7 @@ footer { border-top: var(--hairline); padding: var(--space-6) 0 var(--space-8); 
 <main id="main">
   <div class="wrap">
     <header class="hero">
-      <h1>Finds jobs that fit you, skips the scams, fills the application, then waits for your yes.</h1>
+      <h1>Finds jobs that fit you, skips the scams, and applies for you, with your yes.</h1>
       <p class="lede">job-hunter is a free skill and plugin for Claude. It works in your own browser through Claude in Chrome, for job seekers in any country.</p>
       <div class="numbers" aria-label="Test results">
         <div><strong>{{ eval_score }}</strong><span>eval cases correct</span></div>
@@ -102,9 +102,9 @@ footer { border-top: var(--hairline); padding: var(--space-6) 0 var(--space-8); 
     <section aria-labelledby="how">
       <h2 id="how">How it works</h2>
       <ol class="steps">
-        <li><h3>Learn your profile once</h3><p>Claude reads your resume, LinkedIn and GitHub, then asks a few short questions. Nothing is invented.</p></li>
-        <li><h3>Hunt and check</h3><p>It searches job boards, skips scams and bad fits, never picks a job you already applied to, and shows you the best one.</p></li>
-        <li><h3>Fill, then wait for your yes</h3><p>It tailors your answers, fills the form in your browser, and stops right before Submit.</p></li>
+        <li><h3>Give your context once</h3><p>Send your resume, project folders and what you want. Claude reads it all, then asks only what's missing, one question at a time.</p></li>
+        <li><h3>Hunt and check</h3><p>It searches job boards, skips scams and bad fits, never picks a job you already applied to, and shows one job or a whole list.</p></li>
+        <li><h3>Apply in bulk, with your yes</h3><p>It tailors every application to the company, fills the forms, writes a prep sheet for each, and submits after your yes. Steps only you can do wait in open tabs.</p></li>
       </ol>
     </section>
 
@@ -135,8 +135,8 @@ footer { border-top: var(--hairline); padding: var(--space-6) 0 var(--space-8); 
       <h2 id="safety-title">Safety rules, in plain words</h2>
       <p class="intro">These rules are at the top of the skill, and they only add to Claude's own safety rules.</p>
       <ul class="rules">
-        <li><strong>It never submits without your yes</strong> for that one application.</li>
-        <li><strong>It never types passwords, codes, ID or bank numbers.</strong> Those steps are always yours.</li>
+        <li><strong>It never submits without your yes.</strong> One yes can cover a batch when it names every job.</li>
+        <li><strong>It never types passwords, codes, ID or bank numbers.</strong> Sign-ins are yours; the tab waits open for you.</li>
         <li><strong>It never solves CAPTCHAs</strong> or "I'm not a robot" checks.</li>
         <li><strong>It never invents experience,</strong> numbers, certificates or language levels.</li>
         <li><strong>It skips scams:</strong> fees, chat-app-only contact, unrealistic pay, requests for your ID or bank details.</li>
@@ -158,7 +158,7 @@ footer { border-top: var(--hairline); padding: var(--space-6) 0 var(--space-8); 
           <ol>
             <li>Download <a href="downloads/job-hunter.skill">job-hunter.skill</a>.</li>
             <li>In Claude, open Customize, then Skills, and upload it.</li>
-            <li>Say "set me up for my job search".</li>
+            <li>Say "set me up for my job search". The <a href="https://github.com/rjraven/job-hunter/blob/main/docs/GUIDE.md">simple guide</a> shows the rest.</li>
           </ol>
           <p>For searching and filling forms, also install <a href="https://claude.com/chrome">Claude in Chrome</a>.</p>
         </div>

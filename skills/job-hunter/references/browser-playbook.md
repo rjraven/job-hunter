@@ -74,7 +74,7 @@ The real `<input>` is often hidden. Check the visible element's `aria-checked` (
   .map(e => e.textContent.trim().slice(0, 60) + ' → ' + e.getAttribute('aria-checked'))
 ```
 
-Consent and privacy checkboxes: tick them only if `profile.md` allows it, and list each one in the ready-to-submit summary.
+Consent and privacy checkboxes follow the "Consent checkboxes" setting in `profile.md`: `ask` (list them for the user), `required only` (tick only the boxes the form needs to submit), or `all` (tick every consent box, optional ones too). List every box you ticked in the ready-to-submit summary.
 
 ### File uploads
 
@@ -102,13 +102,16 @@ Use it only if `profile.md` says "Sign in with Google allowed: yes". Even then, 
 
 ## 6. Submit
 
-1. Before Submit, show the ready-to-submit summary and ask the submit question as its own last paragraph.
-2. Wait for a clear yes for this application.
+1. Before Submit, show the ready-to-submit summary (or the batch summary) and ask the submit question as its own last paragraph. The question names every application it covers.
+2. Wait for a clear yes. Submit only the applications that question named.
 3. Press Submit once.
 4. Confirm success from the page text, for example "Thank you for applying" or "Application sent". Read it with JavaScript; don't guess from the URL.
-5. If the site now shows a CAPTCHA or sends an email code, hand it to the user and mark the row `WAITING ON USER`.
+5. If the site now shows a CAPTCHA or sends an email code, leave the tab open, hand it to the user and mark the row `WAITING ON USER`.
 6. Update the tracker row to `SUBMITTED` only after you have seen the success text.
 
-## 7. Clean up
+## 7. Batches, open tabs and clean up
 
-Close the tabs you opened, or reuse one tab for the next job. Don't leave a trail of tabs.
+- In a batch, use **one tab per application**. Name nothing; the site's own tab title identifies it.
+- A tab that reached a human-only step stays **open** on that exact page. Write its title in the tracker notes and in the hand-back message, so the user can find it.
+- Close a tab once its application is submitted, skipped, or was only used for searching.
+- When the user says "done" for a waiting tab, read that page again before you do anything else: the user may have moved on to a different step.

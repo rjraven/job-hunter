@@ -52,7 +52,7 @@ def demo_dash(tmp_path_factory):
 def test_demo_dashboard_flow(browser, demo_dash):
     page, errors = open_page(browser, file_url(demo_dash))
     assert page.locator("#greet").inner_text().endswith("Mika.")
-    assert page.locator("#needs-list li").count() == 2
+    assert page.locator("#needs-list li").count() == 3
     assert page.locator("#rows tr").count() == 14
     page.fill("#q", "tidewell")
     page.wait_for_timeout(200)
@@ -60,7 +60,7 @@ def test_demo_dashboard_flow(browser, demo_dash):
     assert page.locator("#announce").inner_text() == "1 application shown."
     page.fill("#q", "")
     page.get_by_role("button", name="Needs you").click()
-    assert page.locator("#rows tr").count() == 2
+    assert page.locator("#rows tr").count() == 3
     page.get_by_role("button", name="All").click()
     # open the panel from a row
     page.locator("#rows tr", has_text="Lumen Ridge").locator(".co").click()
@@ -69,6 +69,7 @@ def test_demo_dashboard_flow(browser, demo_dash):
     assert dialog.get_by_role("heading", name="Lumen Ridge").is_visible()
     assert "USD 7 per hour" in dialog.inner_text()
     assert "Skills to learn" in dialog.inner_text()
+    assert "Interview prep" in dialog.inner_text() and "My matching facts" in dialog.inner_text()
     assert page.evaluate("document.activeElement.getAttribute('aria-label')") == "Close"
     page.keyboard.press("Escape")
     page.wait_for_timeout(300)

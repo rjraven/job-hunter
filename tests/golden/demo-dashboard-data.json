@@ -34,6 +34,7 @@
     }
    ],
    "coverLetter": "Hi Lumen Ridge team,\n\nI read that your release notes are written for nurses, not engineers. That's the kind of care I like to test for: not just \"does it work\" but \"does it make sense to the person at the front desk\".\n\nFor the last year I've tested a clinic booking app three times a month. I wrote 210 test cases, found 64 bugs, and built a 40-test Playwright smoke suite that runs on every pull request. I test APIs in Postman every day and keep my Jira bugs short enough to act on in one read.\n\nI'm in Cebu (UTC+8) and can start one week after an offer.\n\nThanks for reading,\nMika",
+   "prep": "# Interview prep: Lumen Ridge · QA Tester (Manual + API)\n\n\n\n## The job in two lines\nLumen Ridge makes scheduling software for small clinics and ships every Friday. The QA Tester keeps each release safe for front-desk staff.\n\n## What they need most\n- Test cases for new features\n- REST API testing with Postman\n- Clear bugs in Jira, and retests of the fixes\n\n## My matching facts\n- 210 test cases written for a clinic booking app (Example Clinic Software)\n- Postman every day; 120 requests in 9 collections at my internship\n- My bug-report template cut reopened bugs from 1 in 4 to 1 in 10\n\n## Gaps, and what I'm doing about them\n- None in this post. Brush up: their public changelog, to talk about their release style.\n\n## Likely questions, with short true answers\n1. Tell me about yourself. QA tester, 2 years, clinic booking app; I care about the person at the front desk.\n2. How do you test an endpoint with no docs? Start from real requests in the browser's network tab, then write Postman checks for status, schema and edge cases.\n3. A bug on Thursday night before a Friday release? Reproduce it, rate the risk for users, tell the lead with steps and a suggestion: fix, hide behind a flag, or ship with a known-issue note.\n4. Why us? Your release notes are written for nurses. I like testing for the real user, not just the spec.\n\n## My 3-sentence story\nCalendar bugs kept coming back after fixes. I built a 40-test Playwright smoke suite that runs on every pull request. The same bug never reached a release again.\n\n## Questions I can ask them\n- Who tests the Friday release today, and how long does it take?\n- What would make my first month a success?\n\n## Practical facts\n- Pay I asked for: USD 7 per hour (the bottom of their range)\n- Start date I gave: one week after an offer\n- Time zone overlap: 4 hours with UTC+8 afternoons",
    "learn": {
     "title": "Lumen Ridge · QA Tester (Manual + API)",
     "meta": {
@@ -100,6 +101,7 @@
     }
    ],
    "coverLetter": "Hi Tidewell team,\n\nLabelling retail and logistics data is careful, quiet work, and that's what I'm good at. In QA I spend my days following written rules exactly, and flagging the cases the rules don't cover.\n\nI've written 210 test cases from product guidelines, and my bug-report template cut reopened bugs from 1 in 4 to 1 in 10. I track everything in Google Sheets.\n\nI can start one week after an offer.\n\nMika",
+   "prep": "# Interview prep: Tidewell Analytics · Data Annotator (English)\n\n\n\n## The job in two lines\nTidewell labels retail and logistics data for machine-learning teams. The annotator labels English text by written guidelines.\n\n## What they need most\n- Consistent labels that follow the guidelines\n- Excellent written English\n- Tracking work in Google Sheets\n\n## My matching facts\n- Wrote 210 test cases from product guidelines: following written rules exactly is my daily work\n- Advanced Google Sheets (3 years)\n- English C1\n\n## Gaps, and what I'm doing about them\n- Label Studio: label 20 sample texts in its online demo (about 1 hour)\n\n## Likely questions, with short true answers\n1. What do you do when the guidelines don't cover a case? Flag it, write the example down, and ask, instead of guessing.\n2. How do you stay fast and accurate? Short breaks, a checklist for the common mistakes, and a sample re-check at the end of each batch.\n\n## My 3-sentence story\nBug reports in my team were vague. I wrote what every report must contain and checked new ones against it. Reopened bugs fell from 1 in 4 to 1 in 10.\n\n## Questions I can ask them\n- How is annotation quality measured here?\n\n## Practical facts\n- Pay I asked for: PHP 35,000 per month\n- Start date I gave: one week after an offer",
    "learn": {
     "title": "Tidewell Analytics · Data Annotator (English)",
     "meta": {
@@ -163,6 +165,7 @@
     }
    ],
    "coverLetter": "",
+   "prep": "# Interview prep: Glasswing Logistics · Test Automation Engineer\n\n\n\n## The job in two lines\nGlasswing tracks 20,000 deliveries a day in Southeast Asia. This role grows their Playwright (Python) suite and keeps regression runs green.\n\n## What they need most\n- Playwright tests in Python\n- API tests with Postman\n- Green regression runs in GitHub Actions\n\n## My matching facts\n- Built a 40-test Playwright smoke suite in Python that runs on every pull request\n- Postman API testing, 2 years\n\n## Gaps, and what I'm doing about them\n- GitHub Actions: add a workflow that runs pytest on a small repo (about 1 hour)\n\n## Likely questions, with short true answers\n1. How do you stop flaky tests? Use Playwright's auto-waiting checks instead of fixed waits, and give each test its own data.\n2. What would you automate first for delivery tracking? The status updates customers see, then the API that feeds them.\n\n## My 3-sentence story\nOur smoke tests failed randomly once a week. I replaced fixed waits with auto-waiting checks and separate test data. The random failures stopped within a month.\n\n## Questions I can ask them\n- How long does the regression run take today?\n\n## Practical facts\n- Pay I asked for: PHP 40,000 per month\n- Start date I gave: one week after an offer",
    "learn": {
     "title": "Glasswing Logistics · Test Automation Engineer",
     "meta": {
@@ -213,6 +216,7 @@
    "notes": "",
    "answers": [],
    "coverLetter": "",
+   "prep": "",
    "learn": null
   },
   {
@@ -226,7 +230,7 @@
    "role": "QA Analyst",
    "pay": "USD 1,400/mo",
    "status": "WAITING ON USER",
-   "notes": "Paste the 8-character security code Greenhouse emailed you, then say \"done\" in the chat.",
+   "notes": "Tab \"Marigold Health · Greenhouse\" is open: paste the 8-character code Greenhouse emailed you, then say \"done\".",
    "answers": [
     {
      "q": "Expected monthly rate",
@@ -242,6 +246,7 @@
     }
    ],
    "coverLetter": "",
+   "prep": "",
    "learn": {
     "title": "Marigold Health Systems · QA Analyst",
     "meta": {
@@ -291,6 +296,7 @@
    "notes": "",
    "answers": [],
    "coverLetter": "",
+   "prep": "",
    "learn": null
   },
   {
@@ -316,6 +322,7 @@
     }
    ],
    "coverLetter": "",
+   "prep": "",
    "learn": {
     "title": "Orchard Data Co. · Data Quality Analyst",
     "meta": {
@@ -366,6 +373,7 @@
    "notes": "",
    "answers": [],
    "coverLetter": "",
+   "prep": "",
    "learn": null
   },
   {
@@ -378,10 +386,24 @@
    "aliases": [],
    "role": "Mobile QA Tester",
    "pay": "USD 6–7/h",
-   "status": "FILLED",
-   "notes": "Form complete. Waiting for your yes before Submit.",
-   "answers": [],
+   "status": "WAITING ON USER",
+   "notes": "Tab \"Wavecrest Apps · Lever\" is open: record the 1-minute video answer and tick \"I'm not a robot\". Everything else is filled.",
+   "answers": [
+    {
+     "q": "Expected hourly rate",
+     "a": "USD 6 per hour"
+    },
+    {
+     "q": "Devices you can test on",
+     "a": "Android 14 phone (Samsung) and an iPad (iPadOS 18)."
+    },
+    {
+     "q": "Years of mobile testing",
+     "a": "1"
+    }
+   ],
    "coverLetter": "",
+   "prep": "",
    "learn": null
   },
   {
@@ -398,6 +420,7 @@
    "notes": "",
    "answers": [],
    "coverLetter": "",
+   "prep": "",
    "learn": null
   },
   {
@@ -414,6 +437,7 @@
    "notes": "",
    "answers": [],
    "coverLetter": "",
+   "prep": "",
    "learn": null
   },
   {
@@ -430,6 +454,7 @@
    "notes": "",
    "answers": [],
    "coverLetter": "",
+   "prep": "",
    "learn": null
   },
   {
@@ -455,6 +480,7 @@
     }
    ],
    "coverLetter": "",
+   "prep": "",
    "learn": {
     "title": "Kestrel Works · Software Tester",
     "meta": {
@@ -492,6 +518,7 @@
    "notes": "",
    "answers": [],
    "coverLetter": "",
+   "prep": "",
    "learn": null
   }
  ],

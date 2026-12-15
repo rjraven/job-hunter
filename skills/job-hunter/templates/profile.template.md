@@ -88,7 +88,7 @@ One "### " heading per project. Example:
 
 ## Permissions
 - Sign in with Google allowed: no
-- Tick privacy checkboxes: no
+- Consent checkboxes: ask <!-- ask | required only | all (all = every consent box, optional ones too, every time) -->
 - Upload ID documents: ask every time
 
 ## Tone rules

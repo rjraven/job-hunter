@@ -18,12 +18,20 @@ A Claude skill, also packaged as a Claude Code / Cowork plugin, with six modes: 
 
 The user's data stays in plain markdown files in their own folder. There are no accounts and no keys.
 
+The workflow aims for **minimal human interaction**:
+1. The user gives context once: resume, project folders, links and a few lines about what they want.
+2. Claude reads all of it and asks only what's missing, one question per message, with its best guess ready.
+3. Claude then finds one job or a batch and tailors each application to that company's needs.
+4. It fills every form in its own tab and writes a skills-to-learn note and an interview prep sheet for each job.
+5. It submits after the user's yes. One yes can cover a batch when it names every job.
+6. The user steps in only for sign-ins and the steps a site keeps human-only (CAPTCHAs, emailed codes, video introductions). Those tabs are left open on the exact page, and the batch goes on.
+
 ## Safety design
 
 The safety rules are the first section of `SKILL.md`, before any how-to, so they are read first. Three decisions matter most:
 
 1. **The human-only list is explicit.** CAPTCHAs, passwords, ID, emailed codes, payments, skills tests and recordings are always handed back. The tracker row becomes `WAITING ON USER`, with the exact next step in its notes. The dashboard shows these rows in a "Needs you" strip at the very top.
-2. **Submit needs a yes for that one application.** The ready-to-submit summary lists every answer Claude wrote and every checkbox it ticked. The question is always the last paragraph, so it can't be missed.
+2. **Submit needs a yes that names the application.** For speed, one yes can cover a batch, but only when it answers a list that names every job ("apply and submit 1–4", or the batch summary). "Apply to everything" names nothing, so it is not enough. Even after a yes in advance, Claude stops on any job where something new came up: a fact not in the profile, a fee, an ID upload, a consent box outside the user's setting. The summary lists every answer Claude wrote and every box it ticked.
 3. **Nothing is invented.** When a form needs a fact that isn't in `profile.md`, Claude stops and asks one question, then saves the answer.
 
 On the code side, every page inserts job text with `textContent`, and the data is embedded as JSON with `<` escaped. A test puts `<script>`, `<img onerror>` and `javascript:` links into every tracker field and checks that nothing runs.
@@ -36,7 +44,7 @@ Design QA: 4 pages × 3 widths (375, 768, 1280 px) × light and dark = 24 screen
 
 ## Real bugs I hit while building
 
-I found 13 real bugs while building. These are the three most useful ones.
+I found 14 real bugs: 13 while building, and 1 after publishing, by checking the live site. These are the three most useful ones, plus the one I found after publishing.
 
 ### 1. Monthly pay became 160 times bigger per hour
 
@@ -59,6 +67,14 @@ I found 13 real bugs while building. These are the three most useful ones.
 - **Contrast:** the faint count on the selected filter chip measured 4.39:1, just under 4.5. I had measured that colour on white and on the panel grey, but not on the pressed-chip grey. Fix: a darker grey there, plus a written rule in `DESIGN.md`.
 - **Links by colour only, and a scroll box with no keyboard access** on the demo site. Fix: underline links inside sentences; `tabindex="0"` on the code box.
 - **Lesson:** measuring tokens one by one isn't enough. Combinations matter, and an automated scan in every width and mode finds them.
+
+### 4. The live site said "100+ tests" (found after publishing)
+
+- **What happened:** CI was green and the demo site loaded, but its "automated tests" number said "100+" (the fallback text) and the CI summary said "Tests passed:" with nothing after it.
+- **How I found it:** after publishing, I opened the live site and the CI summary instead of trusting the green tick.
+- **Root cause:** `pytest.ini` already adds `-q`. CI added a second `-q`, and `pytest -qq` doesn't print the "N passed" line that the CI step reads. I reproduced it locally.
+- **Fix:** CI now runs pytest without the extra `-q`.
+- **Lesson:** a green build isn't the same as a correct result. Check what users actually see.
 
 ### The other bugs
 
@@ -84,9 +100,9 @@ Each one now has a test case.
 
 | Measure | Result |
 |---|---|
-| Automated tests | 107 passed |
+| Automated tests | 128 passed |
 | Evals: job posts | 18/20 before the pay fix → 20/20 after |
-| Evals: duplicate checks / form checklists | 5/5 / 5/5 |
+| Evals: duplicate checks / form checklists | 5/5 / 6/6 |
 | axe-core, 24 runs | 0 serious or critical |
 | 1,000-row tracker duplicate check | 31 ms |
 | 300 posts through scam check + fit score | 0.88 s |

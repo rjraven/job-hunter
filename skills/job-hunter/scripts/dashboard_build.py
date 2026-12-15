@@ -32,13 +32,14 @@ def split_reason(reason: str) -> tuple[str, str, bool]:
     return rest, flag, scam
 
 
-def read_answers(folder: Path, base: Path) -> tuple[list[dict], str]:
-    """Answers and cover letter from applications/<company>-<role>/ (only inside the working folder)."""
+def read_answers(folder: Path, base: Path) -> tuple[list[dict], str, str]:
+    """Answers, cover letter and interview prep sheet from applications/<company>-<role>/
+    (only inside the working folder)."""
     try:
         target = (base / folder).resolve()
         target.relative_to(base.resolve())
     except (ValueError, OSError):
-        return [], ""
+        return [], "", ""
     answers: list[dict] = []
     letter = ""
     if target.is_file():
@@ -60,7 +61,9 @@ def read_answers(folder: Path, base: Path) -> tuple[list[dict], str]:
     c = target / "cover-letter.md"
     if c.is_file():
         letter = read_text(c).strip()
-    return answers, letter
+    prep_file = target / "interview-prep.md"
+    prep = re.sub(r"<!--.*?-->", "", read_text(prep_file), flags=re.S).strip() if prep_file.is_file() else ""
+    return answers, letter, prep
 
 
 def build_data(folder: Path, demo: bool = False) -> dict:
@@ -82,11 +85,11 @@ def build_data(folder: Path, demo: bool = False) -> dict:
                 skipped.append({"date": r.date, "site": r.site, "search": search, "company": item["company"],
                                 "role": item["role"], "reason": reason, "flagText": flag, "scam": scam})
             continue
-        answers, letter = read_answers(Path(r.answers), folder) if r.answers.strip() else ([], "")
+        answers, letter, prep = read_answers(Path(r.answers), folder) if r.answers.strip() else ([], "", "")
         rows.append({
             "num": r.num, "date": r.date, "site": r.site, "jobId": r.job_id, "url": safe_url(r.url),
             "company": r.company_name or "(no company)", "aliases": r.aliases, "role": r.role, "pay": r.pay,
-            "status": r.status, "notes": r.notes.replace("<br>", "\n"), "answers": answers, "coverLetter": letter,
+            "status": r.status, "notes": r.notes.replace("<br>", "\n"), "answers": answers, "coverLetter": letter, "prep": prep,
             "learn": learn.get(r.num.lstrip("#")),
         })
     sources = [n for n in ("tracker.md", "learn.md", "profile.md") if (folder / n).exists()]

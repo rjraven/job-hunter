@@ -55,7 +55,7 @@
     {"id": "normal-monthly-entry", "company": "Example Co", "url": "https://jobs.example.com/2", "text": "No experience needed. PHP 25,000 per month.", "verdict": "OK", "flags": [], "not_flags": ["unrealistic-pay"], "bug": "B1"},
     {"id": "reship", "company": "Example Co", "url": "https://jobs.example.com/3", "text": "Receive packages at home and reship them with our labels.", "verdict": "SCAM", "flags": ["money-mule"]},
     {"id": "script", "company": "Example Co", "url": "https://jobs.example.com/4", "text": "Try typing <script>alert('hi')</script> into the form.", "verdict": "OK", "flags": ["script-code"]},
-    {"id": "free-email-plus-dm", "company": "", "text": "Send your CV to fasthire.jobs@gmail.com or DM me.", "verdict": "SCAM", "flags": ["free-email", "dm-me"]}
+    {"id": "free-email-plus-dm", "company": "", "text": "Send your CV to fake.recruiter.0000.test@gmail.com or DM me.", "verdict": "SCAM", "flags": ["free-email", "dm-me"]}
   ],
   "fit": [
     {"id": "remote-ok", "title": "QA Tester", "text": "Fully remote QA Tester. Postman, Jira. USD 7 per hour. 1 year of experience.", "fails": []},

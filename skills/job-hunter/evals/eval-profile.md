@@ -63,5 +63,5 @@ QA tester with 2 years of manual and API testing. Writes clear bug reports and s
 
 ## Permissions
 - Sign in with Google allowed: no
-- Tick privacy checkboxes: yes
+- Consent checkboxes: required only
 - Upload ID documents: ask every time
